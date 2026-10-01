@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notifications | NeighborCare Admin</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/admin-notifications.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="admin-dashboard.html"><span class="admin-brand-icon"><i data-lucide="shield-check"></i></span><span>NeighborCare<small>Administration</small></span></a>
+      <div class="admin-profile"><div class="admin-avatar">AD</div><div><strong>Admin</strong><span>Platform Manager</span></div></div>
+      <nav class="admin-nav">
+        <div class="admin-nav-label">Overview</div>
+        <a href="admin-dashboard.html"><i data-lucide="layout-dashboard"></i>Dashboard</a>
+        <a href="admin-users.html"><i data-lucide="users"></i>Users</a>
+        <a href="admin-requests.html"><i data-lucide="clipboard-list"></i>Requests</a>
+        <a href="admin-reports.html"><i data-lucide="flag"></i>Reports<span class="nav-badge">4</span></a>
+        <div class="admin-nav-label">Community</div>
+        <a href="admin-announcements.html"><i data-lucide="megaphone"></i>Announcements</a>
+        <a href="admin-statistics.html"><i data-lucide="bar-chart-3"></i>Statistics</a>
+      </nav>
+      <div class="admin-sidebar-bottom">
+        <a href="admin-settings.html"><i data-lucide="settings"></i> Settings</a>
+        <a href="../backend/logout.php" style="color:var(--clr-danger)"><i data-lucide="log-out"></i> Sign Out</a>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div><button class="icon-btn" id="admin-menu-toggle" aria-label="Open menu"><i data-lucide="menu"></i></button><h1 style="display:inline;margin-left:8px">Notifications</h1><p style="margin-left:48px">Keep track of activity that needs your attention</p></div>
+        <div class="admin-actions"><button class="icon-btn" id="admin-theme-toggle" title="Toggle dark mode"><i data-lucide="sun-moon"></i></button><button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="badge-dot"></span></button><div class="admin-avatar">AD</div></div>
+      </header>
+
+      <section class="admin-content">
+        <div class="admin-page-head admin-notifications-head">
+          <div><h2>Notification center</h2><p>Review moderation alerts, member activity, and platform updates.</p></div>
+          <button class="admin-btn admin-btn-secondary" id="mark-all-read"><i data-lucide="check-check"></i>Mark all as read</button>
+        </div>
+
+        <div class="admin-notification-summary">
+          <div><strong id="unread-count">3</strong><span>Unread notifications</span></div>
+          <div><strong>Today</strong><span>Latest activity</span></div>
+          <div><strong>24h</strong><span>Response window</span></div>
+        </div>
+
+        <div class="admin-notification-toolbar">
+          <div class="admin-notification-filters" role="group" aria-label="Notification filters">
+            <button class="is-active" data-notification-filter="all">All</button>
+            <button data-notification-filter="unread">Unread</button>
+            <button data-notification-filter="system">System</button>
+            <button data-notification-filter="community">Community</button>
+          </div>
+          <label class="admin-notification-select">Sort by <select id="notification-sort"><option>Newest first</option><option>Oldest first</option></select></label>
+        </div>
+
+        <div class="admin-notification-list" id="notification-list">
+          <article class="admin-notification-item is-unread" data-status="unread" data-type="community" data-order="1">
+            <div class="admin-notification-icon is-alert"><i data-lucide="flag"></i></div><div class="admin-notification-copy"><div class="admin-notification-item-head"><h3>New report needs review</h3><time>12 minutes ago</time></div><p>A member reported a request in <strong>Maple Grove</strong>. Review the report and decide whether action is needed.</p><button class="admin-notification-action" data-mark-read>Mark as read</button></div><span class="admin-notification-unread" aria-label="Unread"></span>
+          </article>
+          <article class="admin-notification-item is-unread" data-status="unread" data-type="community" data-order="2">
+            <div class="admin-notification-icon is-success"><i data-lucide="user-plus"></i></div><div class="admin-notification-copy"><div class="admin-notification-item-head"><h3>12 new member registrations</h3><time>1 hour ago</time></div><p>New neighbors joined the platform today. Check their profiles when you have a moment.</p><button class="admin-notification-action" data-mark-read>Mark as read</button></div><span class="admin-notification-unread" aria-label="Unread"></span>
+          </article>
+          <article class="admin-notification-item is-unread" data-status="unread" data-type="system" data-order="3">
+            <div class="admin-notification-icon is-warning"><i data-lucide="database"></i></div><div class="admin-notification-copy"><div class="admin-notification-item-head"><h3>Weekly backup completed</h3><time>Yesterday</time></div><p>The scheduled database backup completed successfully with no errors.</p><button class="admin-notification-action" data-mark-read>Mark as read</button></div><span class="admin-notification-unread" aria-label="Unread"></span>
+          </article>
+          <article class="admin-notification-item" data-status="read" data-type="system" data-order="4">
+            <div class="admin-notification-icon"><i data-lucide="settings-2"></i></div><div class="admin-notification-copy"><div class="admin-notification-item-head"><h3>Settings were updated</h3><time>Yesterday</time></div><p>Notification preferences were updated by a platform manager.</p><button class="admin-notification-action" data-mark-read>Mark as unread</button></div>
+          </article>
+          <article class="admin-notification-item" data-status="read" data-type="community" data-order="5">
+            <div class="admin-notification-icon"><i data-lucide="megaphone"></i></div><div class="admin-notification-copy"><div class="admin-notification-item-head"><h3>Announcement published</h3><time>2 days ago</time></div><p>“Winter neighbor support” is now visible to the community.</p><button class="admin-notification-action" data-mark-read>Mark as unread</button></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../js/admin.js"></script>
+  <script>
+    lucide.createIcons();
+    const notificationList = document.querySelector('#notification-list');
+    const unreadCount = document.querySelector('#unread-count');
+    const updateUnreadCount = () => { unreadCount.textContent = notificationList.querySelectorAll('[data-status="unread"]').length; };
+    const applyFilter = (filter) => notificationList.querySelectorAll('.admin-notification-item').forEach(item => { item.hidden = filter !== 'all' && (filter === 'unread' ? item.dataset.status !== 'unread' : item.dataset.type !== filter); });
+    document.querySelectorAll('[data-notification-filter]').forEach(button => button.addEventListener('click', () => { document.querySelectorAll('[data-notification-filter]').forEach(item => item.classList.remove('is-active')); button.classList.add('is-active'); applyFilter(button.dataset.notificationFilter); }));
+    notificationList.addEventListener('click', event => { const button = event.target.closest('[data-mark-read]'); if (!button) return; const item = button.closest('.admin-notification-item'); const unread = item.dataset.status === 'unread'; item.dataset.status = unread ? 'read' : 'unread'; item.classList.toggle('is-unread', !unread); button.textContent = unread ? 'Mark as unread' : 'Mark as read'; item.querySelector('.admin-notification-unread')?.remove(); updateUnreadCount(); });
+    document.querySelector('#mark-all-read').addEventListener('click', () => { notificationList.querySelectorAll('[data-status="unread"]').forEach(item => { item.dataset.status = 'read'; item.classList.remove('is-unread'); item.querySelector('[data-mark-read]').textContent = 'Mark as unread'; item.querySelector('.admin-notification-unread')?.remove(); }); updateUnreadCount(); });
+    document.querySelector('#notification-sort').addEventListener('change', event => { [...notificationList.children].sort((a, b) => (event.target.value === 'Newest first' ? 1 : -1) * (Number(a.dataset.order) - Number(b.dataset.order))).forEach(item => notificationList.appendChild(item)); });
+  </script>
+</body>
+</html>

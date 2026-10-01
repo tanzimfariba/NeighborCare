@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeighborCare — Your Neighborhood Help Portal</title>
+  <meta name="description" content="NeighborCare connects neighbors to share help, resources, and community services. Join your local neighborhood network today." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- Feather Icons -->
+  <script src="https://unpkg.com/feather-icons@4.29.1/dist/feather.min.js"></script>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════════ -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+
+      <a href="index.html" class="navbar__logo" id="logo-link">
+        <img src="assets/images/logo-icon.png" alt="NeighborCare Logo" class="navbar__logo-icon" />
+        <div class="navbar__logo-text">
+          <span class="navbar__logo-name">NeighborCare</span>
+          <span class="navbar__logo-tagline">Community Help Portal</span>
+        </div>
+      </a>
+
+      <nav class="navbar__nav" aria-label="Primary navigation">
+        <a href="#how-it-works" class="navbar__link" id="nav-how">How It Works</a>
+        <a href="#services" class="navbar__link" id="nav-services">Services</a>
+        <a href="#testimonials" class="navbar__link" id="nav-testimonials">Community</a>
+        <a href="#contact" class="navbar__link" id="nav-contact">Contact</a>
+      </nav>
+
+      <div class="navbar__right">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="pages/user-login.html" class="btn btn-ghost btn-sm" id="nav-login">Sign In</a>
+        <a href="pages/user-register.html" class="btn btn-primary btn-sm" id="nav-register">Join Free</a>
+        <button class="navbar__hamburger" id="hamburger-btn" aria-label="Open menu">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobile-nav">
+    <div class="mobile-nav__backdrop" id="mobile-backdrop"></div>
+    <div class="mobile-nav__drawer">
+      <div class="mobile-nav__header">
+        <span style="font-weight:700;color:var(--clr-primary);font-size:1rem;">NeighborCare</span>
+        <button class="mobile-nav__close" id="mobile-close">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="mobile-nav__links">
+        <a href="#how-it-works" class="mobile-nav__link">How It Works</a>
+        <a href="#services" class="mobile-nav__link">Services</a>
+        <a href="#testimonials" class="mobile-nav__link">Community</a>
+        <a href="#contact" class="mobile-nav__link">Contact</a>
+      </div>
+      <div class="mobile-nav__actions">
+        <a href="pages/user-login.html" class="btn btn-outline" style="width:100%;justify-content:center;">Sign In</a>
+        <a href="pages/user-register.html" class="btn btn-primary" style="width:100%;justify-content:center;">Join Free</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ══════════════════════════════════════════
+         HERO
+    ══════════════════════════════════════════ -->
+    <section class="hero" id="hero">
+      <div class="hero__bg"></div>
+      <div class="hero__overlay"></div>
+
+      <div class="container" style="position:relative;z-index:2;width:100%;">
+        <div class="hero__content">
+
+          <div class="hero__eyebrow">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Trusted by 12,000+ Neighbors
+          </div>
+
+          <h1 class="hero__title">
+            Stronger Together,<br/>
+            <em>Block by Block</em>
+          </h1>
+
+          <p class="hero__subtitle">
+            NeighborCare is your local community platform — request help, offer a hand, share resources, and build genuine connections right where you live.
+          </p>
+
+          <div class="hero__actions" style="margin-bottom: 50px;">
+            <a href="pages/user-register.html" class="btn btn-primary btn-lg" id="hero-cta-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+              Get Started Free
+            </a>
+            <a href="#how-it-works" class="btn btn-white btn-lg" id="hero-cta-secondary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+              See How It Works
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="hero__stats">
+        <div class="container">
+          <div class="hero__stats-inner">
+            <div class="hero__stat">
+              <span class="hero__stat-number">12K+</span>
+              <span class="hero__stat-label">Active Neighbors</span>
+            </div>
+            <div class="hero__stat-divider"></div>
+            <div class="hero__stat">
+              <span class="hero__stat-number">340+</span>
+              <span class="hero__stat-label">Neighborhoods</span>
+            </div>
+            <div class="hero__stat-divider"></div>
+            <div class="hero__stat">
+              <span class="hero__stat-number">98%</span>
+              <span class="hero__stat-label">Satisfaction Rate</span>
+            </div>
+            <div class="hero__stat-divider"></div>
+            <div class="hero__stat">
+              <span class="hero__stat-number">48h</span>
+              <span class="hero__stat-label">Avg. Response Time</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         FEATURES STRIP
+    ══════════════════════════════════════════ -->
+    <div class="features-strip">
+      <div class="container">
+        <div class="features-strip__grid">
+
+          <div class="features-strip__item">
+            <div class="features-strip__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <div class="features-strip__title">Verified Members</div>
+              <div class="features-strip__desc">Every neighbor is verified for a safe, trustworthy community.</div>
+            </div>
+          </div>
+
+          <div class="features-strip__item">
+            <div class="features-strip__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div>
+              <div class="features-strip__title">Hyper-Local Focus</div>
+              <div class="features-strip__desc">Connect only with neighbors within your community boundary.</div>
+            </div>
+          </div>
+
+          <div class="features-strip__item">
+            <div class="features-strip__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div>
+              <div class="features-strip__title">Real-Time Requests</div>
+              <div class="features-strip__desc">Post help requests and receive responses within hours.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         HOW IT WORKS
+    ══════════════════════════════════════════ -->
+    <section class="how-it-works" id="how-it-works">
+      <div class="container">
+        <div class="how-it-works__header">
+          <span class="section-label">Simple Process</span>
+          <h2 class="section-title">Up and running<br/>in four simple steps</h2>
+          <p class="section-subtitle">Getting connected with your neighborhood has never been simpler. Join in minutes and start making a difference.</p>
+        </div>
+
+        <div class="how-it-works__steps">
+
+          <div class="step-card">
+            <div class="step-card__number">01</div>
+            <h3 class="step-card__title">Create Your Account</h3>
+            <p class="step-card__desc">Register using your address to be matched with your specific neighborhood community.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card__number">02</div>
+            <h3 class="step-card__title">Verify Your Address</h3>
+            <p class="step-card__desc">A quick address verification ensures only real neighbors participate — keeping everyone safe.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card__number">03</div>
+            <h3 class="step-card__title">Post or Browse</h3>
+            <p class="step-card__desc">Post a help request or browse what your neighbors need. Offering help is just as easy.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-card__number">04</div>
+            <h3 class="step-card__title">Connect &amp; Help</h3>
+            <p class="step-card__desc">Chat securely, coordinate, and make your neighborhood a better place together.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SERVICES
+    ══════════════════════════════════════════ -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="services__header">
+          <div>
+            <span class="section-label">What We Offer</span>
+            <h2 class="section-title">Services built for<br/>real community needs</h2>
+          </div>
+          <a href="pages/user-register.html" class="btn btn-outline">Browse All Services</a>
+        </div>
+
+        <div class="services__grid">
+
+          <div class="service-card">
+            <div class="service-card__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3 class="service-card__title">Home Assistance</h3>
+            <p class="service-card__desc">Need a hand with repairs, moving furniture, or setting up appliances? Neighbors with the right skills are just a post away.</p>
+            <span class="service-card__tag">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Most Requested
+            </span>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <h3 class="service-card__title">Errands &amp; Delivery</h3>
+            <p class="service-card__desc">From grocery pickups to dropping off parcels, neighbors help neighbors run errands when life gets busy.</p>
+            <span class="service-card__tag">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Active Now
+            </span>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+            </div>
+            <h3 class="service-card__title">Skill Sharing</h3>
+            <p class="service-card__desc">Teach what you know — whether it's coding, cooking, gardening, or a foreign language. Skills shared are communities enriched.</p>
+            <span class="service-card__tag">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Trending
+            </span>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <h3 class="service-card__title">Local Alerts</h3>
+            <p class="service-card__desc">Stay informed about safety notices, lost pets, road closures, and community events — all from your neighborhood.</p>
+            <span class="service-card__tag">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Real-Time
+            </span>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            </div>
+            <h3 class="service-card__title">Resource Lending</h3>
+            <p class="service-card__desc">Borrow a ladder, lend a lawn mower, share tools and equipment. The sharing economy starts at home.</p>
+            <span class="service-card__tag">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Community Fav
+            </span>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3 class="service-card__title">Elderly Care Support</h3>
+            <p class="service-card__desc">Volunteer check-ins, medication reminders, and companionship for elderly neighbors who need a helping hand.</p>
+            <span class="service-card__tag">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              High Impact
+            </span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         TESTIMONIALS
+    ══════════════════════════════════════════ -->
+    <section class="testimonials" id="testimonials">
+      <div class="container">
+        <div class="testimonials__header">
+          <span class="section-label">Community Voices</span>
+          <h2 class="section-title">What our neighbors say</h2>
+          <p class="section-subtitle">Real stories from real people who found connection and support through NeighborCare.</p>
+        </div>
+
+        <div class="testimonials__grid">
+
+          <div class="testimonial-card">
+            <svg class="testimonial-card__quote-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+            <p class="testimonial-card__text">"When I broke my ankle, my neighbors from NeighborCare brought groceries, walked my dog, and even helped with the kids. I genuinely could not have managed without this community."</p>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar" style="background:#3A7D5A;">SR</div>
+              <div>
+                <div class="testimonial-card__name">Sarah Reynolds</div>
+                <div class="testimonial-card__role">Dhanmondi, Dhaka</div>
+                <div class="testimonial-card__stars">
+                  <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <svg class="testimonial-card__quote-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+            <p class="testimonial-card__text">"I retired last year and felt isolated. NeighborCare changed that completely. I now teach woodworking to three neighbors every weekend and feel more connected than I have in years."</p>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar" style="background:#2D6349;">DM</div>
+              <div>
+                <div class="testimonial-card__name">David Mitchell</div>
+                <div class="testimonial-card__role">Elmwood Heights, Block 12</div>
+                <div class="testimonial-card__stars">
+                  <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <svg class="testimonial-card__quote-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+            <p class="testimonial-card__text">"As a single mother, I was hesitant at first. But the verification process made me feel safe. I've borrowed tools, found childcare help, and made lifelong friends — all on my street."</p>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar" style="background:#5FAD82;">PK</div>
+              <div>
+                <div class="testimonial-card__name">Priya Kaur</div>
+                <div class="testimonial-card__role">Riverside Commons, Unit B</div>
+                <div class="testimonial-card__stars">
+                  <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         CTA SECTION
+    ══════════════════════════════════════════ -->
+    <section class="cta-section" id="contact">
+      <div class="container">
+        <div class="cta-section__inner">
+          <h2 class="cta-section__title">Ready to strengthen your neighborhood?</h2>
+          <p class="cta-section__subtitle">Join thousands of neighbors already building a more connected, caring community. It's free and takes less than two minutes.</p>
+          <div class="cta-section__actions">
+            <a href="pages/user-register.html" class="btn btn-cta-light btn-lg" id="cta-register">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+              Create Free Account
+            </a>
+            <a href="pages/user-login.html" class="btn btn-white btn-lg" id="cta-login">Sign In Instead</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__main">
+
+        <div>
+          <div class="footer__brand-logo">
+            <img src="assets/images/logo-icon.png" alt="NeighborCare" />
+            <span class="footer__brand-name">NeighborCare</span>
+          </div>
+          <p class="footer__brand-desc">A neighborhood help portal connecting communities through shared care, skills, and resources. Building stronger neighborhoods, one block at a time.</p>
+          <div class="footer__social">
+            <a href="#" class="footer__social-link" aria-label="Facebook">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="Twitter">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer__col-title">Platform</h4>
+          <div class="footer__links">
+            <a href="#">How It Works</a>
+            <a href="#">Services</a>
+            <a href="#">Neighborhoods</a>
+            <a href="#">Safety &amp; Trust</a>
+            <a href="#">Mobile App</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer__col-title">Company</h4>
+          <div class="footer__links">
+            <a href="#">About Us</a>
+            <a href="#">Our Mission</a>
+            <a href="#">Careers</a>
+            <a href="#">Press</a>
+            <a href="#">Blog</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer__col-title">Support</h4>
+          <div class="footer__links">
+            <a href="#">Help Center</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Report an Issue</a>
+            <a href="#">Community Guidelines</a>
+            <a href="pages/admin-login.html">Admin Portal</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; 2026 NeighborCare. All rights reserved.</p>
+        <div class="footer__bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Theme Toggle ──
+    const html = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle');
+    const saved = localStorage.getItem('nc-theme') || 'light';
+    html.setAttribute('data-theme', saved);
+
+    themeBtn.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      const next = current === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('nc-theme', next);
+    });
+
+    // ── Navbar scroll ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // ── Mobile Nav ──
+    const mobileNav  = document.getElementById('mobile-nav');
+    const hamburger  = document.getElementById('hamburger-btn');
+    const backdrop   = document.getElementById('mobile-backdrop');
+    const closeBtn   = document.getElementById('mobile-close');
+
+    function openMobileNav()  { mobileNav.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeMobileNav() { mobileNav.classList.remove('open'); document.body.style.overflow = ''; }
+
+    hamburger.addEventListener('click', openMobileNav);
+    backdrop.addEventListener('click',  closeMobileNav);
+    closeBtn.addEventListener('click',  closeMobileNav);
+    document.querySelectorAll('.mobile-nav__link').forEach(l => l.addEventListener('click', closeMobileNav));
+
+    // ── Smooth nav active state ──
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.navbar__link');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          const link = document.querySelector(`.navbar__link[href="#${e.target.id}"]`);
+          if (link) link.classList.add('active');
+        }
+      });
+    }, { threshold: 0.45 });
+    sections.forEach(s => observer.observe(s));
+
+    // ── Counter animation ──
+    function animateCounter(el, target, suffix) {
+      let start = 0;
+      const duration = 1800;
+      const step = (timestamp) => {
+        if (!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(eased * target) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          animateCounter(document.querySelector('.hero__stat:nth-child(1) .hero__stat-number'), 12, 'K+');
+          animateCounter(document.querySelector('.hero__stat:nth-child(3) .hero__stat-number'), 340, '+');
+          statsObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.5 });
+    const heroStats = document.querySelector('.hero__stats');
+    if (heroStats) statsObserver.observe(heroStats);
+
+    // ── Scroll reveal ──
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.service-card, .step-card, .testimonial-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      revealObserver.observe(el);
+    });
+  </script>
+
+</body>
+</html>

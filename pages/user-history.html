@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activity History - NeighborCare</title>
+  <base href="../pages/" />
+  <link rel="stylesheet" href="../css/styles.css?v=20260913">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .history-report-form { width: min(100%, 520px); margin: 10px 0 4px; padding: 14px; background: var(--clr-surface-2); border: 1px solid var(--clr-border); border-radius: 8px; }
+    .history-report-form[hidden] { display: none; }
+    .history-report-form label { display: block; margin-bottom: 6px; color: var(--clr-text-primary); font-size: .8rem; font-weight: 650; }
+    .history-report-form textarea { display: block; width: 100%; min-height: 88px; resize: vertical; padding: 10px; border: 1px solid var(--clr-border); border-radius: 6px; background: var(--clr-surface); color: var(--clr-text-primary); font: inherit; }
+    .history-report-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+    .history-report-message { margin: 8px 0; color: var(--clr-danger); font-size: .8rem; }
+    .history-report-message.is-success { color: var(--clr-success); }
+    .history-report-resolution { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+    .history-report-filed { color: var(--clr-text-muted); font-size: .78rem; }
+  </style>
+</head>
+<body>
+  <div class="dashboard-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="dashboard-sidebar">
+      <a href="../index.html" class="sidebar-brand">
+        <div class="sidebar-brand__icon">
+          <i data-feather="home"></i>
+        </div>
+        <div>
+          <div>NeighborCare</div>
+          <small>Community</small>
+        </div>
+      </a>
+
+      <!-- Profile Badge Card -->
+      <div class="user-profile-card">
+        <div class="avatar-circle" data-user="initials">--</div>
+        <div class="user-profile-card__info">
+          <div class="name" data-user="name">Loading...</div>
+          <div class="location" data-user="location">Loading...</div>
+          <div class="user-profile-card__badge">
+            <span><i data-lucide="trophy" style="width:12px; height:12px;"></i> <span data-user="tier"></span></span>
+            <span><span data-user="points"></span> pts</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Navigation -->
+      <nav class="dash-nav">
+        <a href="user-dashboard.html" class="dash-nav__link">
+          <i data-feather="grid"></i> Dashboard
+        </a>
+        <a href="user-createrequest.html" class="dash-nav__link">
+          <i data-feather="plus-circle"></i> Create Request
+        </a>
+        <a href="user-volunteer.html" class="dash-nav__link">
+          <i data-feather="heart"></i> Volunteer
+        </a>
+        <a href="user-history.html" class="dash-nav__link active">
+          <i data-feather="clock"></i> History
+        </a>
+        <a href="user-notifications.html" class="dash-nav__link">
+          <i data-feather="bell"></i> Notifications
+          <span class="dash-nav__badge" id="nav-notif-count"></span>
+        </a>
+        <a href="user-profile.html" class="dash-nav__link">
+          <i data-feather="user"></i> My Profile
+        </a>
+        <a href="user-search.html" class="dash-nav__link">
+          <i data-feather="search"></i> Search
+        </a>
+      </nav>
+
+      <!-- Bottom Navigation Controls -->
+      <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid var(--clr-border);">
+        <button class="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="../backend/logout.php" class="dash-nav__link" style="color: #ef4444;">
+          <i data-feather="log-out"></i> Sign Out
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="dashboard-main">
+      <!-- Top Bar Header -->
+      <header class="dashboard-topbar">
+        <h1 class="dashboard-topbar__title">History</h1>
+        <div class="dashboard-topbar__actions">
+          <button class="theme-toggle" aria-label="Toggle dark mode">
+            <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="18.36"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <div class="notification-dropdown-wrapper" style="position: relative;">
+            <button class="icon-btn" id="notif-btn" aria-label="Notifications">
+              <i data-feather="bell"></i>
+              <span class="badge-dot" id="topbar-notif-badge"></span>
+            </button>
+            <div class="notif-popover" id="notif-popover">
+            <div class="notif-popover__header">
+              <h3>Notifications</h3>
+              <button class="notif-popover__close" id="notif-close" aria-label="Close notifications">
+                <i data-feather="x"></i>
+              </button>
+            </div>
+            <div class="notif-popover__body" id="notif-list-body">
+              <div class="notif-popover__item active">
+                <span class="notif-popover__bar"></span>
+                <div class="notif-popover__content">
+                  <h4>Volunteer Found!</h4>
+                  <p>David Kim volunteered to pet-sit for your weekend request.</p>
+                </div>
+              </div>
+              <div class="notif-popover__item active">
+                <span class="notif-popover__bar"></span>
+                <div class="notif-popover__content">
+                  <h4>Request Accepted</h4>
+                  <p>Your hospital ride request has been accepted by Sarah Chen.</p>
+                </div>
+              </div>
+              <div class="notif-popover__item">
+                <span class="notif-popover__bar"></span>
+                <div class="notif-popover__content">
+                  <h4>Kindness Points Earned!</h4>
+                  <p>You earned 5 kindness points for completing the plant-watering task. Score: 245</p>
+                </div>
+              </div>
+            </div>
+            <div class="notif-popover__footer">
+              <a href="user-notifications.html">View all notifications</a>
+            </div>
+            </div>
+          </div>
+          <a href="user-profile.html" class="avatar-circle" data-user="initials" style="width: 32px; height: 32px; font-size: 0.75rem;" aria-label="Open my profile">--</a>
+        </div>
+      </header>
+
+      <!-- History Page Body -->
+      <div class="dashboard-content">
+        <!-- Page Title & Subtitle -->
+        <div class="history-header">
+          <h2>Activity History</h2>
+          <p>Your requests and volunteer activities</p>
+        </div>
+
+        <!-- Summary Statistics Row -->
+        <div class="history-stats-grid">
+          <div class="stat-card">
+            <div class="stat-card__number"></div>
+            <div class="stat-card__label">Completed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__number"></div>
+            <div class="stat-card__label">In Progress</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__number">0</div>
+            <div class="stat-card__label">Open</div>
+          </div>
+        </div>
+
+        <!-- Filter Tab Buttons -->
+        <div class="history-tabs">
+          <button class="tab-btn active" data-history-filter="all">All</button>
+          <button class="tab-btn" data-history-filter="request">My Requests</button>
+          <button class="tab-btn" data-history-filter="volunteered">Volunteered</button>
+        </div>
+
+        <!-- Activity History Items List -->
+        <div class="history-list" style="display:none;">
+          <!-- Item 1 -->
+          <div class="history-card" data-history-role="request">
+            <div class="history-card__icon">
+              <i data-feather="heart"></i>
+            </div>
+            <div class="history-card__content">
+              <div class="history-card__title-row">
+                <h3>Weekend pet sitting for 2 cats</h3>
+                <i data-feather="check-circle" class="status-check-icon"></i>
+              </div>
+              <p class="history-card__desc">
+                Looking for someone to feed and care for my two cats (Mochi and Boba) this weekend.
+              </p>
+              <div class="history-card__meta">
+                <span class="badge-status badge-completed">Completed</span>
+                <span class="dot-separator">•</span>
+                <span class="meta-item"><i data-feather="map-pin"></i> Dhanmondi</span>
+                <span class="meta-category">Pet Care</span>
+                <span class="badge-role">My Request</span>
+              </div>
+              <div class="history-card__footer-text">
+                Helped by David Kim
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="history-card" data-history-role="request">
+            <div class="history-card__icon">
+              <i data-feather="feather"></i>
+            </div>
+            <div class="history-card__content">
+              <div class="history-card__title-row">
+                <h3>Watering 5 indoor plants during vacation</h3>
+                <i data-feather="check-circle" class="status-check-icon"></i>
+              </div>
+              <p class="history-card__desc">
+                5 indoor plants need watering twice a week for 2 weeks while I am on vacation.
+              </p>
+              <div class="history-card__meta">
+                <span class="badge-status badge-completed">Completed</span>
+                <span class="dot-separator">•</span>
+                <span class="meta-item"><i data-feather="map-pin"></i> Dhanmondi</span>
+                <span class="meta-category">Other</span>
+                <span class="badge-role">My Request</span>
+              </div>
+              <div class="history-card__footer-text">
+                Helped by Marcus Thompson
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="history-card" data-history-role="request">
+            <div class="history-card__icon">
+              <i data-feather="shopping-bag"></i>
+            </div>
+            <div class="history-card__content">
+              <div class="history-card__title-row">
+                <h3>Grocery run — pantry essentials</h3>
+                <i data-feather="check-circle" class="status-check-icon"></i>
+              </div>
+              <p class="history-card__desc">
+                Need basic pantry items — bread, milk, eggs, fruit. List will be provided, and payment via Venmo.
+              </p>
+              <div class="history-card__meta">
+                <span class="badge-status badge-completed">Completed</span>
+                <span class="dot-separator">•</span>
+                <span class="meta-item"><i data-feather="map-pin"></i> Dhanmondi</span>
+                <span class="meta-category">Grocery</span>
+                <span class="badge-role">My Request</span>
+              </div>
+              <div class="history-card__footer-text">
+                Helped by James Okafor
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="history-card" data-history-role="volunteered">
+            <div class="history-card__icon">
+              <i data-feather="truck"></i>
+            </div>
+            <div class="history-card__content">
+              <div class="history-card__title-row">
+                <h3>Ride to hospital appointment</h3>
+                <i data-feather="clock" class="status-clock-icon"></i>
+              </div>
+              <p class="history-card__desc">
+                Need a ride to hospital for a procedure on July 31st at 9am. About 20-minute drive.
+              </p>
+              <div class="history-card__meta">
+                <span class="badge-status badge-progress">In Progress</span>
+                <span class="dot-separator dot-red">•</span>
+                <span class="meta-item"><i data-feather="map-pin"></i> Mirpur</span>
+                <span class="meta-category">Transport</span>
+                <span class="badge-role role-volunteered">Volunteered</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    window.feather = { replace() {
+      document.querySelectorAll('[data-feather]').forEach(icon => {
+        icon.setAttribute('data-lucide', icon.getAttribute('data-feather'));
+        icon.removeAttribute('data-feather');
+      });
+      lucide.createIcons();
+    }};
+    feather.replace();
+    lucide.createIcons();
+    document.querySelectorAll('.notif-popover__body').forEach(body => body.replaceChildren());
+
+    const html = document.documentElement;
+    const savedTheme = localStorage.getItem('nc-theme') || 'light';
+    html.setAttribute('data-theme', savedTheme);
+
+    document.querySelectorAll('.theme-toggle').forEach(button => {
+      button.addEventListener('click', () => {
+        const nextTheme = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        html.setAttribute('data-theme', nextTheme);
+        localStorage.setItem('nc-theme', nextTheme);
+      });
+    });
+
+    const notifBtn = document.getElementById('notif-btn');
+    const notifPopover = document.getElementById('notif-popover');
+    const notifClose = document.getElementById('notif-close');
+
+    if (notifBtn && notifPopover) {
+      notifBtn.addEventListener('click', event => {
+        event.stopPropagation();
+        notifPopover.classList.toggle('open');
+      });
+      notifPopover.addEventListener('click', event => event.stopPropagation());
+      notifClose?.addEventListener('click', () => notifPopover.classList.remove('open'));
+      document.addEventListener('click', () => notifPopover.classList.remove('open'));
+    }
+
+    function applyHistoryFilter(filter) {
+      document.querySelectorAll('.history-card').forEach(card => {
+        const isFiltered = filter !== 'all' && card.dataset.historyRole !== filter;
+        card.classList.toggle('is-filtered', isFiltered);
+      });
+    }
+
+    document.querySelectorAll('[data-history-filter]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('[data-history-filter]').forEach(button => button.classList.remove('active'));
+        tab.classList.add('active');
+        applyHistoryFilter(tab.dataset.historyFilter);
+      });
+    });
+
+    fetch('../backend/user-api.php?action=dashboard', { credentials: 'same-origin' })
+      .then(response => {
+        if (!response.ok) throw new Error('Authentication required');
+        return response.json();
+      })
+      .then(data => {
+        document.querySelectorAll('[data-user]').forEach(element => {
+          const value = data.user[element.dataset.user];
+          if (value !== undefined) element.textContent = value;
+        });
+      })
+      .catch(() => { window.location.href = 'user-login.html'; });
+    const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character]));
+    fetch('../backend/user-api.php?action=history', { credentials: 'same-origin' })
+      .then(response => response.json().then(data => ({ response, data })))
+      .then(({ response, data }) => {
+        if (!response.ok) throw new Error(data.error || 'Authentication required');
+        const offersByRequest = data.offers.reduce((groups, offer) => {
+          (groups[offer.request_id] ||= []).push(offer);
+          return groups;
+        }, {});
+        const all = [...data.requests.map(item => ({ ...item, role: 'request' })), ...data.volunteered.map(item => ({ ...item, role: 'volunteered' }))];
+        const stats = document.querySelectorAll('.history-stats-grid .stat-card__number');
+        stats[0].textContent = all.filter(item => item.status === 'completed').length;
+        stats[1].textContent = all.filter(item => item.status === 'in_progress').length;
+        stats[2].textContent = all.filter(item => item.status === 'open').length;
+        document.querySelector('[data-history-filter="all"]').textContent = `All (${all.length})`;
+        document.querySelector('[data-history-filter="request"]').textContent = `My Requests (${data.requests.length})`;
+        document.querySelector('[data-history-filter="volunteered"]').textContent = `Volunteered (${data.volunteered.length})`;
+        const historyList = document.querySelector('.history-list');
+        historyList.innerHTML = all.length ? all.map(item => {
+          const ownerOffers = item.role === 'request' ? (offersByRequest[item.request_id] || []) : [];
+          const offerMarkup = ownerOffers.map(offer => {
+            const canReport = true;
+            const reportForm = canReport ? `<button type="button" class="btn-action btn-action--secondary" data-report-toggle="${offer.offer_id}" aria-expanded="false">Report user</button><form class="history-report-form" data-report-form="${offer.offer_id}" hidden><label for="report-reason-${offer.offer_id}">Reason for report</label><textarea id="report-reason-${offer.offer_id}" name="reason" rows="3" maxlength="2000" required placeholder="Describe what happened..."></textarea><p class="history-report-message" role="status" aria-live="polite" hidden></p><div class="history-report-actions"><button type="submit" class="btn-action btn-action--primary">Send report</button><button type="button" class="btn-action btn-action--secondary" data-report-cancel>Cancel</button></div></form>` : '';
+            const offerActions = Number(offer.has_reported_volunteer) ? '<span class="history-report-filed">Reported</span>' : offer.status === 'pending' ? `<button type="button" class="btn-action btn-action--secondary" onclick="updateOffer(${offer.offer_id}, 'accepted')">Accept</button><button type="button" class="btn-action btn-action--secondary" onclick="updateOffer(${offer.offer_id}, 'rejected')">Decline</button>` : offer.status === 'completed' && item.status !== 'completed' ? `<button type="button" class="btn-action btn-action--primary" onclick="updateOffer(${offer.offer_id}, 'completed')">Confirm completion</button>` : offer.status === 'completed' ? 'Completion confirmed' : '';
+            const requestResolution = Number(offer.has_reported_volunteer) && item.status !== 'completed' ? `<div class="history-report-resolution"><button type="button" class="btn-action btn-action--secondary" data-request-disposition="reopen" data-offer-id="${offer.offer_id}">Find another volunteer</button><button type="button" class="btn-action btn-action--secondary" data-request-disposition="cancel" data-offer-id="${offer.offer_id}">Cancel request</button></div>` : '';
+            return `<div class="history-card__footer-text"><a href="user-profile.html?user_id=${encodeURIComponent(offer.helper_id)}" class="history-volunteer-link">${escapeHtml(offer.helper_name)}</a>: ${escapeHtml(offer.status)} ${offerActions} ${reportForm}${requestResolution}</div>`;
+          }).join('');
+          const volunteerAction = item.role === 'volunteered' && item.offer_status === 'accepted' ? `<button type="button" class="btn-action btn-action--primary" onclick="updateOffer(${item.offer_id}, 'completed')">Mark help completed</button>` : '';
+          return `<div class="history-card" data-history-role="${item.role}"><div class="history-card__icon"><i data-feather="${item.role === 'request' ? 'heart' : 'hand-heart'}"></i></div><div class="history-card__content"><div class="history-card__title-row"><h3>${escapeHtml(item.title)}</h3></div><p class="history-card__desc">${escapeHtml(item.description)}</p><div class="history-card__meta"><span class="badge-status">${escapeHtml(item.status.replace('_', ' '))}</span><span class="dot-separator">•</span><span class="meta-item"><i data-feather="map-pin"></i> ${escapeHtml(item.location)}</span><span class="meta-category">${escapeHtml(item.category)}</span><span class="badge-role">${item.role === 'request' ? 'My Request' : `Volunteered (${escapeHtml(item.offer_status)})`}</span></div>${offerMarkup}${volunteerAction}</div></div>`;
+        }).join('') : '<div class="empty-state-card">No activity yet.</div>';
+        historyList.style.display = 'block';
+        feather.replace();
+        applyHistoryFilter(document.querySelector('.tab-btn.active').dataset.historyFilter);
+      })
+      .catch(() => { window.location.href = 'user-login.html'; });
+
+    const historyList = document.querySelector('.history-list');
+    historyList.addEventListener('click', async event => {
+      const toggle = event.target.closest('[data-report-toggle]');
+      if (toggle) {
+        const form = [...historyList.querySelectorAll('[data-report-form]')].find(item => item.dataset.reportForm === toggle.dataset.reportToggle);
+        if (!form) return;
+        form.hidden = !form.hidden;
+        toggle.setAttribute('aria-expanded', String(!form.hidden));
+        if (!form.hidden) form.querySelector('textarea')?.focus();
+        return;
+      }
+
+      const dispositionButton = event.target.closest('[data-request-disposition]');
+      if (dispositionButton) {
+        const disposition = dispositionButton.dataset.requestDisposition;
+        const confirmMessage = disposition === 'cancel'
+          ? 'Cancel this request? Active volunteer offers will be declined.'
+          : 'Make this request available to other volunteers? The reported volunteer will be removed from it.';
+        if (!window.confirm(confirmMessage)) return;
+        dispositionButton.disabled = true;
+        try {
+          const response = await fetch('../backend/user-api.php?action=report_request_action', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ offer_id: dispositionButton.dataset.offerId, disposition })
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Unable to update this request.');
+          alert(result.message || 'Request updated.');
+          window.location.reload();
+        } catch (error) {
+          alert(error.message || 'Unable to update this request.');
+          dispositionButton.disabled = false;
+        }
+        return;
+      }
+
+      const cancel = event.target.closest('[data-report-cancel]');
+      if (!cancel) return;
+      const form = cancel.closest('[data-report-form]');
+      const formToggle = [...historyList.querySelectorAll('[data-report-toggle]')].find(item => item.dataset.reportToggle === form?.dataset.reportForm);
+      if (form) form.hidden = true;
+      formToggle?.setAttribute('aria-expanded', 'false');
+    });
+
+    historyList.addEventListener('submit', async event => {
+      const form = event.target.closest('[data-report-form]');
+      if (!form) return;
+      event.preventDefault();
+      const message = form.querySelector('.history-report-message');
+      const submitButton = form.querySelector('[type="submit"]');
+      const toggle = [...historyList.querySelectorAll('[data-report-toggle]')].find(item => item.dataset.reportToggle === form.dataset.reportForm);
+      submitButton.disabled = true;
+      message.hidden = true;
+
+      try {
+        const response = await fetch('../backend/user-api.php?action=report_volunteer', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ offer_id: form.dataset.reportForm, reason: form.querySelector('[name="reason"]').value })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Unable to submit this report.');
+        message.textContent = result.message || 'Your report was sent to the admin.';
+        message.classList.add('is-success');
+        message.hidden = false;
+        form.querySelector('textarea').disabled = true;
+        submitButton.hidden = true;
+        toggle.disabled = true;
+        toggle.textContent = 'Report sent';
+      } catch (error) {
+        message.textContent = error.message || 'Unable to submit this report.';
+        message.classList.remove('is-success');
+        message.hidden = false;
+      } finally {
+        if (!submitButton.hidden) submitButton.disabled = false;
+      }
+    });
+
+    async function updateOffer(offerId, status) {
+      const response = await fetch('../backend/user-api.php?action=offer_action', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ offer_id: offerId, status })
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        alert(result.error || 'Unable to update volunteer status.');
+        return;
+      }
+      window.location.reload();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volunteer Opportunities — NeighborCare Community</title>
+  <meta name="description" content="Explore local volunteer opportunities in your community." />
+  <link rel="stylesheet" href="../css/styles.css?v=20260913" />
+  <!-- Feather Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="dashboard-sidebar">
+      <a href="../index.html" class="sidebar-brand">
+        <div class="sidebar-brand__icon">
+          <i data-feather="home"></i>
+        </div>
+        <span>NeighborCare<br><small>Community</small></span>
+      </a>
+
+      <!-- Profile Summary Badge -->
+      <div class="user-profile-card">
+        <div class="avatar-circle" data-user="initials">--</div>
+        <div class="user-profile-card__info">
+          <div class="name" data-user="name">Loading...</div>
+          <div class="location" data-user="location">Loading...</div>
+          <div class="user-profile-card__badge">
+            <span><i data-lucide="trophy" style="width:12px; height:12px;"></i> <span data-user="tier"></span></span>
+            <span><span data-user="points"></span> pts</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nav Links -->
+      <nav class="dash-nav">
+        <a href="user-dashboard.html" class="dash-nav__link">
+          <i data-feather="grid"></i> Dashboard
+        </a>
+        <a href="user-createrequest.html" class="dash-nav__link">
+          <i data-feather="plus-circle"></i> Create Request
+        </a>
+        <a href="user-volunteer.html" class="dash-nav__link active">
+          <i data-feather="heart"></i> Volunteer
+        </a>
+        <a href="user-history.html" class="dash-nav__link">
+          <i data-feather="clock"></i> History
+        </a>
+        <a href="user-notifications.html" class="dash-nav__link">
+          <i data-feather="bell"></i> Notifications
+          <span class="dash-nav__badge" id="nav-notif-count"></span>
+        </a>
+        <a href="user-profile.html" class="dash-nav__link">
+          <i data-feather="user"></i> My Profile
+        </a>
+        <a href="user-search.html" class="dash-nav__link">
+          <i data-feather="search"></i> Search
+        </a>
+
+        <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid var(--clr-border);">
+          <button class="theme-toggle" aria-label="Toggle dark mode">
+            <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <a href="../backend/logout.php" class="dash-nav__link" style="color: #ef4444;">
+            <i data-feather="log-out"></i> Sign Out
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="dashboard-main">
+
+      <!-- Topbar Header -->
+      <header class="dashboard-topbar">
+        <h1 class="dashboard-topbar__title">Volunteer</h1>
+        <div class="dashboard-topbar__actions">
+          <button class="theme-toggle" aria-label="Toggle dark mode">
+            <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <div class="notification-dropdown-wrapper" style="position: relative;">
+            <button class="icon-btn" id="notif-btn" aria-label="Notifications">
+              <i data-feather="bell"></i>
+              <span class="badge-dot" id="topbar-notif-badge"></span>
+            </button>
+
+            <!-- Scrollable Popover Menu -->
+            <div class="notif-popover" id="notif-popover">
+              <div class="notif-popover__header">
+                <h3>Notifications</h3>
+                <button class="notif-popover__close" id="notif-close" aria-label="Close notifications">
+                  <i data-feather="x"></i>
+                </button>
+              </div>
+
+              <!-- Scrollable Body -->
+              <div class="notif-popover__body" id="notif-list-body">
+                <div class="notif-popover__item active">
+                  <span class="notif-popover__bar"></span>
+                  <div class="notif-popover__content">
+                    <h4>Volunteer Found!</h4>
+                    <p>David Kim volunteered to pet-sit for your weekend request.</p>
+                  </div>
+                </div>
+
+                <div class="notif-popover__item active">
+                  <span class="notif-popover__bar"></span>
+                  <div class="notif-popover__content">
+                    <h4>Request Accepted</h4>
+                    <p>Your hospital ride request has been accepted by Sarah Chen.</p>
+                  </div>
+                </div>
+
+                <div class="notif-popover__item">
+                  <span class="notif-popover__bar"></span>
+                  <div class="notif-popover__content">
+                    <h4>Kindness Points Earned!</h4>
+                    <p>You earned 5 kindness points for completing the plant-watering task. Score: 245</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="notif-popover__footer">
+                <a href="user-notifications.html">View all notifications</a>
+              </div>
+            </div>
+          </div>
+
+          <a href="user-profile.html" class="avatar-circle" data-user="initials" style="width: 32px; height: 32px; font-size: 0.75rem;" aria-label="Open my profile">--</a>
+      </header>
+
+      <main class="dashboard-content">
+        
+        <div class="page-header-block">
+          <h2>Volunteer Opportunities</h2>
+          <p id="open-count-text">6 open requests near you</p>
+        </div>
+
+        <!-- SEARCH & FILTER PANEL -->
+        <div class="filter-card">
+          <div class="search-input-wrapper">
+            <i data-feather="search"></i>
+            <input type="text" id="search-input" placeholder="Search requests..." />
+          </div>
+
+          <div class="filter-dropdowns-row">
+            <i data-feather="filter" class="filter-icon"></i>
+            
+            <select id="filter-category" class="filter-select">
+              <option value="All">All Categories</option>
+              <option value="Grocery">Grocery</option>
+              <option value="Pet Care">Pet Care</option>
+              <option value="Yard Work">Yard Work</option>
+              <option value="Tech Help">Tech Help</option>
+              <option value="Transport">Transport</option>
+              <option value="Errands">Errands</option>
+              <option value="Moving">Moving</option>
+              <option value="Meals">Meals</option>
+              <option value="Tutoring">Tutoring</option>
+              <option value="Other">Other</option>
+            </select>
+
+            <select id="filter-urgency" class="filter-select">
+              <option value="All">Any Urgency</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+
+            <select id="filter-neighborhood" class="filter-select">
+              <option value="All">All Neighborhoods</option>
+              <option value="Dhanmondi">Dhanmondi</option>
+              <option value="Mirpur">Mirpur</option>
+              <option value="Uttara">Uttara</option>
+              <option value="Mohammadpur">Mohammadpur</option>
+              <option value="Gulshan">Gulshan</option>
+              <option value="Banani">Banani</option>
+              <option value="Badda">Badda</option>
+              <option value="Bashundhara">Bashundhara</option>
+              <option value="Motijheel">Motijheel</option>
+              <option value="Old Dhaka">Old Dhaka</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- REQUEST CARDS GRID -->
+        <div class="volunteer-grid" id="volunteer-cards-container">
+          <!-- Dynamic Cards injected via JS -->
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    window.feather = { replace() {
+      document.querySelectorAll('[data-feather]').forEach(icon => {
+        icon.setAttribute('data-lucide', icon.getAttribute('data-feather'));
+        icon.removeAttribute('data-feather');
+      });
+      lucide.createIcons();
+    }};
+    feather.replace();
+    lucide.createIcons();
+    document.querySelectorAll('.notif-popover__body').forEach(body => body.replaceChildren());
+
+    // Theme Toggle Handler
+    const html = document.documentElement;
+    const savedTheme = localStorage.getItem('nc-theme') || 'light';
+    html.setAttribute('data-theme', savedTheme);
+
+    document.querySelectorAll('.theme-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const current = html.getAttribute('data-theme');
+        const next = current === 'light' ? 'dark' : 'light';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('nc-theme', next);
+      });
+    });
+
+    // Notification Popover Logic
+    const notifBtn = document.getElementById('notif-btn');
+    const notifPopover = document.getElementById('notif-popover');
+    const notifClose = document.getElementById('notif-close');
+
+    if (notifBtn && notifPopover) {
+      notifBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        notifPopover.classList.toggle('open');
+      });
+      if (notifClose) {
+        notifClose.addEventListener('click', () => notifPopover.classList.remove('open'));
+      }
+      notifPopover.addEventListener('click', (e) => e.stopPropagation());
+      document.addEventListener('click', () => notifPopover.classList.remove('open'));
+    }
+
+    // Default seed requests
+    const initialRequests = [];
+    /*
+    const seededRequests = [
+      {
+        id: 1,
+        title: "Grocery shopping for elderly neighbor",
+        category: "Grocery",
+        urgency: "High",
+        urgencyColor: "#EF4444",
+        desc: "My neighbor Mrs. Peterson (82) needs weekly grocery shopping. I can provide the list and payment.",
+        location: "Dhanmondi",
+        date: "28/07/2025",
+        requester: "James Okafor",
+        icon: "shopping-bag"
+      },
+      {
+        id: 2,
+        title: "Tech help with new iPhone setup",
+        category: "Tech Help",
+        urgency: "Low",
+        urgencyColor: "#3B82F6",
+        desc: "Senior needs help setting up new iPhone, transferring contacts and photos from old phone.",
+        location: "Mirpur",
+        date: "29/07/2025",
+        requester: "Priya Patel",
+        icon: "monitor"
+      },
+      {
+        id: 3,
+        title: "Lawn mowing — back surgery recovery",
+        category: "Yard Work",
+        urgency: "Medium",
+        urgencyColor: "#F59E0B",
+        desc: "Need lawn mowed, about 1/4 acre. I have a mower but cannot use it due to back surgery.",
+        location: "Uttara",
+        date: "26/07/2025",
+        requester: "Marcus Thompson",
+        icon: "feather"
+      },
+      {
+        id: 4,
+        title: "IKEA KALLAX shelf assembly",
+        category: "Other",
+        urgency: "Low",
+        urgencyColor: "#3B82F6",
+        desc: "Need help assembling a KALLAX shelf and MALM bed frame. All tools are provided.",
+        location: "Mohammadpur",
+        date: "30/07/2025",
+        requester: "David Kim",
+        icon: "layers"
+      },
+      {
+        id: 5,
+        title: "Math tutoring for 7th grader",
+        category: "Tutoring",
+        urgency: "Medium",
+        urgencyColor: "#F59E0B",
+        desc: "My daughter needs help with algebra 2 hours per week. Flexible schedule.",
+        location: "Gulshan",
+        date: "29/07/2025",
+        requester: "Priya Patel",
+        icon: "book-open"
+      },
+      {
+        id: 6,
+        title: "Home office computer & printer setup",
+        category: "Tech Help",
+        urgency: "Low",
+        urgencyColor: "#3B82F6",
+        desc: "Need help setting up a new desktop computer and configuring a wireless printer.",
+        location: "Banani",
+        date: "30/07/2025",
+        requester: "David Kim",
+        icon: "monitor"
+      }
+    ];
+    */
+
+    function getStoredData(key, fallback) {
+      const data = localStorage.getItem(key);
+      if (!data) {
+        localStorage.setItem(key, JSON.stringify(fallback));
+        return fallback;
+      }
+      return JSON.parse(data);
+    }
+
+    let allRequests = [];
+    let activeVolunteering = getStoredData('nc_active_volunteering', []);
+    let notifications = getStoredData('nc_notifications', []);
+
+    function updateNotifBadges() {
+      const count = notifications.length || 3;
+      const navBadge = document.getElementById('nav-notif-count');
+      const topbarBadge = document.getElementById('topbar-notif-badge');
+      if (navBadge) navBadge.textContent = count;
+      if (topbarBadge) topbarBadge.textContent = count;
+    }
+
+    function renderRequests() {
+      const searchQuery = document.getElementById('search-input').value.toLowerCase();
+      const selectedCat = document.getElementById('filter-category').value;
+      const selectedUrg = document.getElementById('filter-urgency').value;
+      const selectedNeigh = document.getElementById('filter-neighborhood').value;
+
+      const filtered = allRequests.filter(req => {
+        const matchesSearch = req.title.toLowerCase().includes(searchQuery) || req.desc.toLowerCase().includes(searchQuery);
+        const matchesCat = selectedCat === 'All' || req.category === selectedCat;
+        const matchesUrg = selectedUrg === 'All' || req.urgency === selectedUrg;
+        const matchesNeigh = selectedNeigh === 'All' || req.location === selectedNeigh;
+        return matchesSearch && matchesCat && matchesUrg && matchesNeigh;
+      });
+
+      document.getElementById('open-count-text').textContent = `${filtered.length} open requests near you`;
+
+      const container = document.getElementById('volunteer-cards-container');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state-card">No requests match your filters.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(req => `
+        <div class="vol-card">
+          <div class="vol-card__body">
+            <div class="vol-card__header">
+              <div class="vol-card__icon">
+                <i data-feather="${req.icon}"></i>
+              </div>
+              <div class="vol-card__title-area">
+                <div class="vol-card__title-row">
+                  <h3>${req.title}</h3>
+                  <span class="urgency-dot" style="background-color: ${req.urgencyColor}"></span>
+                </div>
+                <span class="vol-card__category">${req.category}</span>
+              </div>
+            </div>
+
+            <p class="vol-card__desc">${req.desc}</p>
+
+            <div class="vol-card__meta">
+              <span><i data-feather="map-pin"></i> ${req.location}</span>
+              <span><i data-feather="clock"></i> ${req.date}</span>
+            </div>
+          </div>
+
+          <div class="vol-card__footer">
+            <span class="status-pill">Open</span>
+            <button class="btn-volunteer" onclick="handleVolunteerClick(${req.id})">
+              <i data-feather="heart"></i> Volunteer
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      feather.replace();
+    }
+
+    function handleVolunteerClick(id) {
+      const reqIndex = allRequests.findIndex(r => r.id === id);
+      if (reqIndex === -1) return;
+
+      const claimedItem = allRequests[reqIndex];
+
+      allRequests.splice(reqIndex, 1);
+      localStorage.setItem('nc_volunteer_requests', JSON.stringify(allRequests));
+
+      activeVolunteering.unshift({
+        id: claimedItem.id,
+        title: claimedItem.title,
+        desc: claimedItem.desc,
+        requester: claimedItem.requester,
+        icon: claimedItem.icon
+      });
+      localStorage.setItem('nc_active_volunteering', JSON.stringify(activeVolunteering));
+
+      notifications.unshift({
+        id: Date.now(),
+        title: "Volunteering confirmed",
+        desc: `You have signed up to help with "${claimedItem.title}".`,
+        unread: true
+      });
+      localStorage.setItem('nc_notifications', JSON.stringify(notifications));
+
+      updateNotifBadges();
+      renderRequests();
+    }
+
+    document.getElementById('search-input').addEventListener('input', renderRequests);
+    document.getElementById('filter-category').addEventListener('change', renderRequests);
+    document.getElementById('filter-urgency').addEventListener('change', renderRequests);
+    document.getElementById('filter-neighborhood').addEventListener('change', renderRequests);
+
+    fetch('../backend/user-api.php?action=dashboard', { credentials: 'same-origin' })
+      .then(response => {
+        if (!response.ok) throw new Error('Authentication required');
+        return response.json();
+      })
+      .then(data => {
+        document.querySelectorAll('[data-user]').forEach(element => {
+          const value = data.user[element.dataset.user];
+          if (value !== undefined) element.textContent = value;
+        });
+      })
+      .catch(() => { window.location.href = 'user-login.html'; });
+
+    const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character]));
+    allRequests = [];
+
+    async function loadRequests() {
+      const params = new URLSearchParams({
+        q: document.getElementById('search-input').value,
+        category: document.getElementById('filter-category').value === 'All' ? '' : document.getElementById('filter-category').value,
+        urgency: document.getElementById('filter-urgency').value === 'All' ? '' : document.getElementById('filter-urgency').value,
+        location: document.getElementById('filter-neighborhood').value === 'All' ? '' : document.getElementById('filter-neighborhood').value
+      });
+      const response = await fetch(`../backend/user-api.php?action=requests&${params}`, { credentials: 'same-origin' });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Unable to load requests');
+      allRequests = data.requests;
+      renderRequests();
+    }
+
+    function renderRequests() {
+      const container = document.getElementById('volunteer-cards-container');
+      document.getElementById('open-count-text').textContent = `${allRequests.length} open requests near you`;
+      container.innerHTML = allRequests.length ? allRequests.map(request => `
+        <div class="vol-card">
+          <div class="vol-card__body"><div class="vol-card__header"><div class="vol-card__icon"><i data-feather="help-circle"></i></div><div class="vol-card__title-area"><div class="vol-card__title-row"><h3>${escapeHtml(request.title)}</h3><span class="urgency-dot" style="background-color:${request.urgency === 'High' ? '#EF4444' : request.urgency === 'Low' ? '#3B82F6' : '#F59E0B'}"></span></div><span class="vol-card__category">${escapeHtml(request.category)}</span></div></div>
+          <p class="vol-card__desc">${escapeHtml(request.description)}</p><div class="vol-card__meta"><span><i data-feather="map-pin"></i> ${escapeHtml(request.location)}</span><span><i data-feather="clock"></i> ${escapeHtml(new Date(request.created_at.replace(' ', 'T')).toLocaleDateString())}</span></div></div>
+          <div class="vol-card__footer"><span class="status-pill">Open</span><button class="btn-volunteer" onclick="handleVolunteerClick(${request.request_id})"><i data-feather="heart"></i> Volunteer</button></div>
+        </div>`).join('') : '<div class="empty-state-card">No requests match your filters.</div>';
+      feather.replace();
+    }
+
+    async function handleVolunteerClick(requestId) {
+      const response = await fetch('../backend/user-api.php?action=volunteer', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ request_id: requestId }) });
+      const data = await response.json();
+      if (!response.ok) { alert(data.error || 'Unable to volunteer.'); return; }
+      alert('Thank you for volunteering. The request owner has been notified.');
+      await loadRequests();
+    }
+
+    loadRequests().catch(() => { window.location.href = 'user-login.html'; });
+  </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>User Profile — NeighborCare Admin</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="admin-dashboard.html"><span class="admin-brand-icon"><i data-lucide="shield-check"></i></span><span>NeighborCare<small>Administration</small></span></a>
+      <div class="admin-profile"><div class="admin-avatar">AD</div><div><strong>Admin</strong><span>Platform Manager</span></div></div>
+      <nav class="admin-nav">
+        <div class="admin-nav-label">Overview</div>
+        <a href="admin-dashboard.html"><i data-lucide="layout-dashboard"></i>Dashboard</a>
+        <a class="active" href="admin-users.html"><i data-lucide="users"></i>Users</a>
+        <a href="admin-requests.html"><i data-lucide="clipboard-list"></i>Requests</a>
+        <a href="admin-reports.html"><i data-lucide="flag"></i>Reports</a>
+        <div class="admin-nav-label">Community</div>
+        <a href="admin-announcements.html"><i data-lucide="megaphone"></i>Announcements</a>
+        <a href="admin-statistics.html"><i data-lucide="bar-chart-3"></i>Statistics</a>
+        <div class="admin-nav-label">System</div>
+        <a href="admin-settings.html"><i data-lucide="settings"></i>Settings</a>
+      </nav>
+      <div class="admin-sidebar-bottom"><a href="../backend/logout.php" style="color:var(--clr-danger)"><i data-lucide="log-out"></i>Sign Out</a></div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div><button class="icon-btn" id="admin-menu-toggle" aria-label="Open menu"><i data-lucide="menu"></i></button><h1>User Profile</h1><p>NeighborCare administration</p></div>
+        <div class="admin-actions"><button class="icon-btn" id="admin-theme-toggle" title="Toggle dark mode"><i data-lucide="sun-moon"></i></button><button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i></button><div class="admin-avatar">AD</div></div>
+      </header>
+
+      <section class="admin-content">
+        <div class="admin-page-head">
+          <div>
+            <a class="admin-profile-back" href="admin-users.html"><i data-lucide="arrow-left"></i>Back to users</a>
+            <h2 id="user-profile-name">Loading profile...</h2>
+            <p id="user-profile-summary">Loading account details</p>
+          </div>
+        </div>
+
+        <div class="admin-grid-2">
+          <section class="admin-card">
+            <div class="admin-card-head"><h3>Contact details</h3></div>
+            <div class="admin-card-body">
+              <dl class="profile-details">
+                <div><dt>Email</dt><dd id="profile-email">—</dd></div>
+                <div><dt>Phone</dt><dd id="profile-phone">—</dd></div>
+                <div><dt>Neighborhood</dt><dd id="profile-neighborhood">—</dd></div>
+                <div><dt>Address</dt><dd id="profile-address">—</dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <section class="admin-card">
+            <div class="admin-card-head"><h3>Account details</h3></div>
+            <div class="admin-card-body">
+              <dl class="profile-details">
+                <div><dt>Role</dt><dd id="profile-role">—</dd></div>
+                <div><dt>Status</dt><dd id="profile-status">—</dd></div>
+                <div><dt>Joined</dt><dd id="profile-created">—</dd></div>
+                <div><dt>Department</dt><dd id="profile-department">—</dd></div>
+                <div><dt>Admin level</dt><dd id="profile-admin-level">—</dd></div>
+                <div><dt>Two-factor authentication</dt><dd id="profile-two-factor">—</dd></div>
+                <div><dt>Community points</dt><dd id="profile-points">—</dd></div>
+                <div><dt>Newsletter</dt><dd id="profile-newsletter">—</dd></div>
+              </dl>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../js/admin.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

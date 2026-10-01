@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — NeighborCare Community</title>
+  <meta name="description" content="NeighborCare user dashboard for managing local help requests, volunteering, and community activities." />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <!-- Feather Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="dashboard-sidebar">
+      <a href="../index.html" class="sidebar-brand">
+        <div class="sidebar-brand__icon">
+          <i data-feather="home"></i>
+        </div>
+        <span>NeighborCare<br><small>Community</small></span>
+      </a>
+
+      <!-- Profile Summary Badge -->
+      <div class="user-profile-card">
+        <div class="avatar-circle" data-user="initials">--</div>
+        <div class="user-profile-card__info">
+          <div class="name" data-user="name">Loading...</div>
+          <div class="location" data-user="location">Loading...</div>
+          <div class="user-profile-card__badge">
+            <span><i data-lucide="trophy" style="width:12px; height:12px;"></i> <span data-user="tier"></span></span>
+            <span><span data-user="points"></span> pts</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nav Links -->
+      <nav class="dash-nav">
+        <a href="user-dashboard.html" class="dash-nav__link active">
+          <i data-feather="grid"></i> Dashboard
+        </a>
+        <a href="user-createrequest.html" class="dash-nav__link">
+          <i data-feather="plus-circle"></i> Create Request
+        </a>
+        <a href="user-volunteer.html" class="dash-nav__link">
+          <i data-feather="heart"></i> Volunteer
+        </a>
+        <a href="user-history.html" class="dash-nav__link">
+          <i data-feather="clock"></i> History
+        </a>
+        <a href="user-notifications.html" class="dash-nav__link">
+          <i data-feather="bell"></i> Notifications
+          <span class="dash-nav__badge"></span>
+        </a>
+        <a href="user-profile.html" class="dash-nav__link">
+          <i data-feather="user"></i> My Profile
+        </a>
+        <a href="user-search.html" class="dash-nav__link">
+          <i data-feather="search"></i> Search
+        </a>
+
+        <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid var(--clr-border);">
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <a href="../backend/logout.php" class="dash-nav__link" style="color: #ef4444;">
+            <i data-feather="log-out"></i> Sign Out
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="dashboard-main">
+
+      <!-- Topbar Header -->
+      <header class="dashboard-topbar">
+        <h1 class="dashboard-topbar__title">Dashboard</h1>
+        <div class="dashboard-topbar__actions">
+          <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+            <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <div class="notification-dropdown-wrapper" style="position: relative;">
+            <button class="icon-btn" id="notif-btn" aria-label="Notifications">
+            <i data-feather="bell"></i>
+            <span class="badge-dot"></span>
+            </button>
+             <!-- Scrollable Popover Menu -->
+      <div class="notif-popover" id="notif-popover">
+        <div class="notif-popover__header">
+          <h3>Notifications</h3>
+          <button class="notif-popover__close" id="notif-close" aria-label="Close notifications">
+            <i data-feather="x"></i>
+          </button>
+        </div>
+
+        <!-- Scrollable Body -->
+        <div class="notif-popover__body"></div>
+
+        <div class="notif-popover__footer">
+          <a href="user-notifications.html">View all notifications</a>
+        </div>
+        </div>
+          </div>
+
+          <a href="user-profile.html" class="avatar-circle" data-user="initials" style="width: 32px; height: 32px; font-size: 0.75rem;" aria-label="Open my profile">--</a>
+        </div>
+      </header>
+
+      <!-- Dashboard Body Content -->
+      <main class="dashboard-content">
+
+        <!-- Welcome Banner + Kindness Points Widget -->
+        <section class="hero-banner">
+          <div>
+            <div class="hero-banner__tag">Welcome Back</div>
+            <h2 class="hero-banner__title" data-user="first_name">Loading...</h2>
+            <div class="hero-banner__sub"><span data-user="location">Loading...</span> • NeighborCare member</div>
+          </div>
+
+          <div class="points-card">
+            <div class="points-card__val" data-user="points"></div>
+            <div class="points-card__label">Kindness Points</div>
+            <div class="points-card__tier"><i data-lucide="trophy" style="width:12px; height:12px;"></i> <span data-user="tier"></span></div>
+            <div class="points-card__progress">
+              <div class="points-card__bar" id="points-progress-bar"></div>
+            </div>
+            <div style="font-size:0.75rem; color:var(--clr-text-muted);"><span id="points-to-next"></span></div>
+          </div>
+        </section>
+
+        <!-- Key Metrics Cards -->
+        <section class="stats-row">
+          <div class="stat-box">
+            <div class="stat-box__icon"><i data-feather="clipboard"></i></div>
+            <div class="stat-box__val"></div>
+            <div class="stat-box__title">Active Requests</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box__icon"><i data-feather="heart"></i></div>
+            <div class="stat-box__val"></div>
+            <div class="stat-box__title">Volunteering</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box__icon"><i data-feather="check-circle"></i></div>
+            <div class="stat-box__val"></div>
+            <div class="stat-box__title">Tasks Done</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box__icon"><i data-feather="bell"></i></div>
+            <div class="stat-box__val"></div>
+            <div class="stat-box__title">Unread Alerts</div>
+          </div>
+        </section>
+
+        <!-- Quick Action Buttons -->
+        <section class="actions-row">
+          <a href="user-createrequest.html" class="btn-action btn-action--primary">
+            <i data-feather="plus-circle" style="width:16px;"></i> New Request
+          </a>
+          <a href="user-volunteer.html" class="btn-action btn-action--secondary">
+            <i data-feather="heart" style="width:16px;"></i> Volunteer
+          </a>
+          <a href="#" class="btn-action btn-action--secondary">
+            <i data-feather="search" style="width:16px;"></i> Search
+          </a>
+        </section>
+
+        <!-- Grid Layout for Lists Below Action Buttons -->
+<div class="dashboard-grid">
+
+  <!-- Left Column -->
+  <div class="dashboard-col">
+
+    <!-- My Active Requests -->
+    <section class="dash-card">
+      <div class="dash-card__header">
+        <h2 class="dash-card__title">My Active Requests</h2>
+        <a href="user-history.html" class="dash-card__link">View all &rarr;</a>
+      </div>
+      <div class="dash-card__body">
+        <div class="empty-request-box">
+          <div class="empty-request-icon">
+            <i data-feather="plus"></i>
+          </div>
+          <p class="empty-request-text">No active requests</p>
+          <a href="user-createrequest.html" class="empty-request-action">Post your first request</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- My Active Volunteering -->
+    <section class="dash-card">
+      <div class="dash-card__header">
+        <h2 class="dash-card__title">My Active Volunteering</h2>
+      </div>
+      <div class="dash-card__body">
+        <div class="empty-request-box"><p class="empty-request-text">No active volunteering</p></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Right Column -->
+  <div class="dashboard-col">
+
+    <!-- Open Near You -->
+    <section class="dash-card">
+      <div class="dash-card__header">
+        <h2 class="dash-card__title">Open Near You</h2>
+        <a href="user-volunteer.html" class="dash-card__link">See all &rarr;</a>
+      </div>
+      <div class="dash-card__body dash-card__body--flush" id="dashboard-nearby-requests" style="display:none;">
+      </div>
+    </section>
+
+    <!-- Recent Notifications -->
+    <section class="dash-card">
+      <div class="dash-card__header">
+        <h2 class="dash-card__title">Recent Notifications</h2>
+        <a href="user-notifications.html" class="dash-card__link">View all &rarr;</a>
+      </div>
+      <div class="dash-card__body dash-card__body--flush" id="dashboard-notifications" style="display:none;">
+      </div>
+    </section>
+
+  </div>
+
+</div>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <script>
+    window.feather = { replace() {
+      document.querySelectorAll('[data-feather]').forEach(icon => {
+        icon.setAttribute('data-lucide', icon.getAttribute('data-feather'));
+        icon.removeAttribute('data-feather');
+      });
+      lucide.createIcons();
+    }};
+    feather.replace();
+    lucide.createIcons();
+    document.querySelectorAll('.notif-popover__body').forEach(body => body.replaceChildren());
+
+  // ── Theme Toggle ──
+    const html = document.documentElement;
+// Select ALL buttons with the class '.theme-toggle'
+const themeBtns = document.querySelectorAll('.theme-toggle');
+
+const saved = localStorage.getItem('nc-theme') || 'light';
+html.setAttribute('data-theme', saved);
+
+// Attach event listeners to every theme toggle button found
+themeBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'light' ? 'dark' : 'light';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('nc-theme', next);
+  });
+});
+
+// ── Notification Popover Toggle ──
+const notifBtn = document.getElementById('notif-btn');
+const notifPopover = document.getElementById('notif-popover');
+const notifClose = document.getElementById('notif-close');
+
+if (notifBtn && notifPopover) {
+  // Toggle popover on bell click
+  notifBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    notifPopover.classList.toggle('open');
+  });
+
+  // Close when clicking the 'X' button
+  if (notifClose) {
+    notifClose.addEventListener('click', () => {
+      notifPopover.classList.remove('open');
+    });
+  }
+
+  // Prevent closing when clicking inside popover
+  notifPopover.addEventListener('click', (e) => {
+    e.stopPropagation();
+  });
+
+  // Close when clicking outside
+  document.addEventListener('click', () => {
+    notifPopover.classList.remove('open');
+  });
+}
+
+// ── Logged-in user ──
+  fetch('../backend/user-api.php?action=dashboard', { credentials: 'same-origin' })
+  .then(response => {
+    if (!response.ok) {
+      throw new Error('Authentication required');
+    }
+    return response.json();
+  })
+  .then(data => {
+    document.querySelectorAll('[data-user]').forEach(element => {
+      const value = data.user[element.dataset.user];
+      if (value !== undefined) {
+        element.textContent = value;
+      }
+    });
+  })
+  .catch(() => {
+    window.location.href = 'user-login.html';
+  });
+
+  const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character]));
+
+  function requestMarkup(request) {
+    return `<div class="open-request-item" data-request-id="${request.request_id}">
+      <div class="open-request-item__icon"><i data-feather="help-circle"></i></div>
+      <div class="open-request-item__content">
+        <div class="open-request-item__title">${escapeHtml(request.title)}</div>
+        <div class="open-request-item__meta"><span class="status-dot status-dot--${request.urgency === 'High' ? 'red' : request.urgency === 'Low' ? 'blue' : 'orange'}"></span><span>${escapeHtml(request.location)} &nbsp;•&nbsp; ${escapeHtml(request.requester)}</span></div>
+      </div>
+    </div>`;
+  }
+
+  fetch('../backend/user-api.php?action=dashboard', { credentials: 'same-origin' })
+    .then(response => response.json().then(data => ({ response, data })))
+    .then(({ response, data }) => {
+      if (!response.ok) throw new Error(data.error || 'Authentication required');
+      const stats = document.querySelectorAll('.stat-box__val');
+      stats[0].textContent = data.stats.active_requests;
+      stats[1].textContent = data.stats.volunteering;
+      stats[2].textContent = data.stats.tasks_done;
+      stats[3].textContent = data.unread_notifications;
+      const pointsToNext = data.user.points >= 500 ? 0 : data.user.points >= 200 ? 500 - data.user.points : data.user.points >= 100 ? 200 - data.user.points : 100 - data.user.points;
+      document.getElementById('points-to-next').textContent = pointsToNext ? `${pointsToNext} pts to next level` : 'Top level reached';
+      const points = Number(data.user.points || 0);
+      const progressStart = points >= 500 ? 500 : points >= 200 ? 200 : points >= 100 ? 100 : 0;
+      const progressEnd = points >= 500 ? 500 : points >= 200 ? 500 : points >= 100 ? 200 : 100;
+      document.getElementById('points-progress-bar').style.width = `${Math.min(100, Math.max(0, ((points - progressStart) / (progressEnd - progressStart || 1)) * 100))}%`;
+      const bodies = document.querySelectorAll('.dashboard-grid .dash-card__body');
+      bodies[0].innerHTML = data.my_requests.length ? data.my_requests.slice(0, 4).map(request => requestMarkup(request)).join('') : '<div class="empty-request-box"><p class="empty-request-text">No active requests</p><a href="user-createrequest.html" class="empty-request-action">Post your first request</a></div>';
+      const nearbyBody = document.getElementById('dashboard-nearby-requests');
+      nearbyBody.innerHTML = data.nearby_requests.length ? data.nearby_requests.slice(0, 5).map(request => requestMarkup(request)).join('') : '<div class="empty-request-box"><p class="empty-request-text">No open requests nearby.</p></div>';
+      nearbyBody.style.display = 'block';
+      const notificationBody = document.getElementById('dashboard-notifications');
+      notificationBody.innerHTML = data.notifications.length ? data.notifications.map(notification => `<div class="notification-item ${Number(notification.is_read) ? '' : 'notification-item--unread'}"><div class="notification-item__icon"><i data-feather="bell"></i></div><div class="notification-item__content"><div class="notification-item__title">${escapeHtml(notification.title)}</div><p class="notification-item__desc">${escapeHtml(notification.message)}</p></div></div>`).join('') : '<div class="empty-request-box"><p class="empty-request-text">No notifications yet.</p></div>';
+      notificationBody.style.display = 'block';
+      document.querySelectorAll('.notif-popover__body').forEach(popoverBody => {
+        popoverBody.innerHTML = data.notifications.length ? data.notifications.map(notification => `<div class="notif-popover__item ${Number(notification.is_read) ? '' : 'active'}"><span class="notif-popover__bar"></span><div class="notif-popover__content"><h4>${escapeHtml(notification.title)}</h4><p>${escapeHtml(notification.message)}</p></div></div>`).join('') : '<p class="empty-request-text">No notifications yet.</p>';
+      });
+      document.querySelectorAll('.dash-nav__badge, .badge-dot').forEach(badge => badge.textContent = data.unread_notifications);
+      lucide.createIcons();
+    })
+    .catch(() => {
+      window.location.href = 'user-login.html';
+    });
+  </script>
+
+</body>
+</html>

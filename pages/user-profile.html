@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - NeighborCare</title>
+  <base href="../pages/" />
+  <link rel="stylesheet" href="../css/styles.css?v=20260913">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="dashboard-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="dashboard-sidebar">
+      <a href="../index.html" class="sidebar-brand">
+        <div class="sidebar-brand__icon">
+          <i data-lucide="home"></i>
+        </div>
+        <div>
+          <div>NeighborCare</div>
+          <small>Community</small>
+        </div>
+      </a>
+
+      <div class="user-profile-card">
+        <div class="avatar-circle" data-user="initials">--</div>
+        <div class="user-profile-card__info">
+          <div class="name" id="sidebar-name" data-user="name">Loading...</div>
+          <div class="location" id="sidebar-location" data-user="location">Loading...</div>
+          <div class="user-profile-card__badge">
+            <span><i data-lucide="trophy" style="width:12px; height:12px;"></i> <span data-user="tier"></span></span>
+            <span><span data-user="points"></span> pts</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="dash-nav">
+        <a href="user-dashboard.html" class="dash-nav__link">
+          <i data-lucide="layout-grid"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="user-createrequest.html" class="dash-nav__link">
+          <i data-lucide="plus-circle"></i>
+          <span>Create Request</span>
+        </a>
+        <a href="user-volunteer.html" class="dash-nav__link">
+          <i data-lucide="heart"></i>
+          <span>Volunteer</span>
+        </a>
+        <a href="user-history.html" class="dash-nav__link">
+          <i data-lucide="history"></i>
+          <span>History</span>
+        </a>
+        <a href="user-notifications.html" class="dash-nav__link">
+          <i data-lucide="bell"></i>
+          <span>Notifications</span>
+          <span class="dash-nav__badge"></span>
+        </a>
+        <a href="user-profile.html" class="dash-nav__link active">
+          <i data-lucide="user"></i>
+          <span>My Profile</span>
+        </a>
+        <a href="user-search.html" class="dash-nav__link">
+          <i data-lucide="search"></i>
+          <span>Search</span>
+        </a>
+      </nav>
+
+      <div style="margin-top: auto;">
+        <button class="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="18.36"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="../backend/logout.php" class="dash-nav__link" style="color: #ef4444;">
+          <i data-lucide="log-out"></i>
+          <span>Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-main">
+      <!-- Topbar Header -->
+      <header class="dashboard-topbar">
+        <h1 class="dashboard-topbar__title">My Profile</h1>
+        <div class="dashboard-topbar__actions">
+          <button class="theme-toggle" aria-label="Toggle dark mode" id="topThemeToggle">
+            <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="18.36"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <div class="notification-dropdown-wrapper" style="position: relative;">
+            <button class="icon-btn" id="notif-btn" aria-label="Notifications">
+              <i data-lucide="bell"></i>
+              <span class="badge-dot" id="topbar-notif-badge"></span>
+            </button>
+            <div class="notif-popover" id="notif-popover">
+              <div class="notif-popover__header">
+                <h3>Notifications</h3>
+                <button class="notif-popover__close" id="notif-close" aria-label="Close notifications">
+                  <i data-lucide="x"></i>
+                </button>
+              </div>
+              <div class="notif-popover__body">
+                <div class="notif-popover__item active"><span class="notif-popover__bar"></span><div class="notif-popover__content"><h4>Volunteer Found!</h4><p>David Kim volunteered to pet-sit for your weekend request.</p></div></div>
+                <div class="notif-popover__item active"><span class="notif-popover__bar"></span><div class="notif-popover__content"><h4>Request Accepted</h4><p>Your hospital ride request has been accepted by Sarah Chen.</p></div></div>
+                <div class="notif-popover__item"><span class="notif-popover__bar"></span><div class="notif-popover__content"><h4>Kindness Points Earned!</h4><p>You earned 5 kindness points for completing the plant-watering task. Score: 245</p></div></div>
+              </div>
+              <div class="notif-popover__footer"><a href="user-notifications.html">View all notifications</a></div>
+            </div>
+          </div>
+          <a href="user-profile.html" class="avatar-circle" data-user="initials" style="width: 32px; height: 32px; font-size: 0.75rem;" aria-label="Open my profile">--</a>
+        </div>
+      </header>
+
+      <!-- Main Profile Content -->
+      <div class="dashboard-content profile-page">
+
+        <!-- Dynamic Success Toast Alert -->
+        <div id="toast-message" class="toast-alert" style="display: none;">
+          <i data-lucide="check-circle-2"></i>
+          <span>Profile changes saved successfully.</span>
+        </div>
+
+        <!-- Header Card (Cover & Avatar) -->
+        <div class="profile-header-card">
+          <div class="profile-cover"></div>
+          <div class="profile-header-body">
+            <div class="profile-avatar-wrapper">
+              <div class="avatar-circle profile-avatar" data-user="initials">--</div>
+            </div>
+
+            <div class="profile-header-top-actions">
+              <button id="edit-toggle-btn" class="btn-edit-profile">
+                <i data-lucide="pencil" id="edit-btn-icon"></i>
+                <span id="edit-btn-text">Edit</span>
+              </button>
+            </div>
+
+            <div class="profile-identity">
+              <!-- View Mode Name/Loc -->
+              <div id="identity-view">
+                <h2 class="profile-name" id="profile-name-display" data-user="name">Loading...</h2>
+                <div class="profile-location" id="profile-loc-display">
+                  <i data-lucide="map-pin"></i> <span id="profile-location-value" data-user="location">Loading...</span>
+                </div>
+              </div>
+
+              <!-- Edit Mode Name Input -->
+              <div id="identity-edit" class="identity-edit-fields" style="display: none;">
+                <input type="text" id="input-name" class="form-input-custom" placeholder="Full Name">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kindness Score Card -->
+        <div class="dash-card profile-card">
+          <div class="kindness-score-header">
+            <div class="kindness-score-title">
+              <i data-lucide="trophy" class="score-trophy-icon"></i>
+              <span>Kindness Score</span>
+            </div>
+            <div class="kindness-score-val" data-user="points"></div>
+          </div>
+
+          <div class="badge-tag" data-user="tier"></div>
+
+          <!-- Progress Bar & Milestones -->
+          <div class="tier-progress-container">
+            <div class="tier-progress-bar">
+              <div class="tier-progress-fill" id="tier-progress-fill"></div>
+            </div>
+            <div class="tier-labels">
+              <span>Bronze</span>
+              <span>Silver</span>
+              <span>Gold</span>
+              <span>Platinum</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats Grid -->
+        <div class="profile-stats-grid">
+          <div class="profile-stat-box">
+            <div class="stat-num" id="profile-request-count"></div>
+            <div class="stat-lbl">My Requests</div>
+          </div>
+          <div class="profile-stat-box">
+            <div class="stat-num" id="profile-volunteering-count"></div>
+            <div class="stat-lbl">Volunteered</div>
+          </div>
+          <div class="profile-stat-box">
+            <div class="stat-num" id="profile-completed-count"></div>
+            <div class="stat-lbl">Completed</div>
+          </div>
+        </div>
+
+        <!-- Contact Information Card -->
+        <div class="dash-card profile-card">
+          <h3 class="card-section-title">Contact Information</h3>
+
+          <!-- View Mode Contact Details -->
+          <div id="contact-view-mode" class="contact-details-list">
+            <div class="contact-field-group">
+              <label class="field-label">Email</label>
+              <div class="field-value">
+                <i data-lucide="mail"></i>
+                <span id="email-display"></span>
+              </div>
+            </div>
+
+            <div class="contact-field-group">
+              <label class="field-label">Neighborhood</label>
+              <div class="field-value">
+                <i data-lucide="map-pin"></i>
+                <span id="neighborhood-display"></span>
+              </div>
+            </div>
+
+            <div class="contact-field-group">
+              <label class="field-label">Bio</label>
+              <div class="field-value bio-text" id="bio-display"></div>
+            </div>
+          </div>
+
+          <!-- Edit Mode Contact Form -->
+          <form id="contact-edit-mode" class="contact-edit-form" style="display: none;" onsubmit="return false;">
+            <div class="form-group-custom">
+              <label class="form-label-custom">Email</label>
+              <div class="input-with-icon">
+                <i data-lucide="mail"></i>
+                <input type="email" id="input-email" class="form-input-custom">
+              </div>
+            </div>
+
+            <div class="form-group-custom">
+              <label class="form-label-custom">Neighborhood</label>
+              <div class="select-with-icon">
+                <i data-lucide="map-pin"></i>
+                <select id="input-neighborhood" class="form-select-custom">
+                  <option value="">Select a neighborhood</option>
+                  <option value="Dhanmondi">Dhanmondi</option>
+                  <option value="Mirpur">Mirpur</option>
+                  <option value="Uttara">Uttara</option>
+                  <option value="Mohammadpur">Mohammadpur</option>
+                  <option value="Gulshan">Gulshan</option>
+                  <option value="Banani">Banani</option>
+                  <option value="Badda">Badda</option>
+                  <option value="Bashundhara">Bashundhara</option>
+                  <option value="Motijheel">Motijheel</option>
+                  <option value="Old Dhaka">Old Dhaka</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group-custom">
+              <label class="form-label-custom">Bio</label>
+              <textarea id="input-bio" class="form-textarea-custom" rows="3"></textarea>
+            </div>
+
+            <div class="edit-actions-row">
+              <button type="button" id="save-changes-btn" class="btn-save-changes">Save Changes</button>
+              <button type="button" id="cancel-edit-btn" class="btn-cancel-edit" aria-label="Cancel editing">
+                <i data-lucide="x"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Footer Timestamp -->
+        <div class="member-since-text">
+          Member since <span id="member-since"></span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Initialize Lucide Icons -->
+  <script>
+    lucide.createIcons();
+    document.querySelectorAll('.notif-popover__body').forEach(body => body.replaceChildren());
+
+    const html = document.documentElement;
+    const savedTheme = localStorage.getItem('nc-theme') || 'light';
+    html.setAttribute('data-theme', savedTheme);
+
+    document.querySelectorAll('.theme-toggle').forEach(button => {
+      button.addEventListener('click', () => {
+        const nextTheme = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        html.setAttribute('data-theme', nextTheme);
+        localStorage.setItem('nc-theme', nextTheme);
+      });
+    });
+
+    const notifBtn = document.getElementById('notif-btn');
+    const notifPopover = document.getElementById('notif-popover');
+    const notifClose = document.getElementById('notif-close');
+    if (notifBtn && notifPopover) {
+      notifBtn.addEventListener('click', event => {
+        event.stopPropagation();
+        notifPopover.classList.toggle('open');
+      });
+      notifPopover.addEventListener('click', event => event.stopPropagation());
+      notifClose?.addEventListener('click', () => notifPopover.classList.remove('open'));
+      document.addEventListener('click', () => notifPopover.classList.remove('open'));
+    }
+
+    const viewedUserId = new URLSearchParams(window.location.search).get('user_id');
+    const isPublicProfile = viewedUserId && /^\d+$/.test(viewedUserId);
+    const profileUrl = `../backend/user-api.php?action=profile${isPublicProfile ? `&user_id=${encodeURIComponent(viewedUserId)}` : ''}`;
+    if (isPublicProfile) {
+      document.title = 'Neighbor Profile - NeighborCare';
+      document.querySelector('.dashboard-topbar__title').textContent = 'Neighbor Profile';
+      document.getElementById('edit-toggle-btn').style.display = 'none';
+    }
+
+    fetch(profileUrl, { credentials: 'same-origin' })
+      .then(response => {
+        if (!response.ok) throw new Error('Authentication required');
+        return response.json();
+      })
+      .then(data => {
+        document.querySelectorAll('[data-user]').forEach(element => {
+          const value = data.user[element.dataset.user];
+          if (value !== undefined) element.textContent = value;
+        });
+        document.getElementById('input-name').value = data.user.name;
+        document.getElementById('input-email').value = data.user.email;
+        document.getElementById('input-neighborhood').value = data.user.location;
+        document.getElementById('email-display').textContent = data.user.email;
+        document.getElementById('neighborhood-display').textContent = data.user.location;
+        document.getElementById('member-since').textContent = new Date(data.user.created_at.replace(' ', 'T')).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+        const points = Number(data.user.points || 0);
+        const tierStart = points >= 500 ? 500 : points >= 200 ? 200 : points >= 100 ? 100 : 0;
+        const tierEnd = points >= 500 ? 500 : points >= 200 ? 500 : points >= 100 ? 200 : 100;
+        document.getElementById('tier-progress-fill').style.width = `${Math.min(100, Math.max(0, ((points - tierStart) / (tierEnd - tierStart || 1)) * 100))}%`;
+        if (isPublicProfile) {
+          document.getElementById('profile-request-count').textContent = data.user.stats.request_count;
+          document.getElementById('profile-volunteering-count').textContent = data.user.stats.volunteering_count;
+          document.getElementById('profile-completed-count').textContent = data.user.stats.completed_count;
+        } else {
+          fetch('../backend/user-api.php?action=dashboard', { credentials: 'same-origin' })
+            .then(response => response.json())
+            .then(dashboard => {
+              document.getElementById('profile-request-count').textContent = dashboard.stats.active_requests;
+              document.getElementById('profile-volunteering-count').textContent = dashboard.stats.volunteering;
+              document.getElementById('profile-completed-count').textContent = dashboard.stats.completed_requests + dashboard.stats.tasks_done;
+            });
+        }
+      })
+      .catch(() => { window.location.href = 'user-login.html'; });
+  </script>
+
+  <!-- Profile Edit Toggle Logic -->
+  <script>
+    const editToggleBtn = document.getElementById('edit-toggle-btn');
+    const saveChangesBtn = document.getElementById('save-changes-btn');
+    const cancelEditBtn = document.getElementById('cancel-edit-btn');
+    const editBtnText = document.getElementById('edit-btn-text');
+    const editBtnIcon = document.getElementById('edit-btn-icon');
+    const toastMessage = document.getElementById('toast-message');
+
+    // Sections
+    const identityView = document.getElementById('identity-view');
+    const identityEdit = document.getElementById('identity-edit');
+    const contactViewMode = document.getElementById('contact-view-mode');
+    const contactEditMode = document.getElementById('contact-edit-mode');
+
+    // Display elements
+    const nameDisplay = document.getElementById('profile-name-display');
+    const sidebarName = document.getElementById('sidebar-name');
+    const locDisplay = document.getElementById('profile-loc-display');
+    const sidebarLoc = document.getElementById('sidebar-location');
+    const emailDisplay = document.getElementById('email-display');
+    const neighborhoodDisplay = document.getElementById('neighborhood-display');
+    const bioDisplay = document.getElementById('bio-display');
+
+    // Input elements
+    const inputName = document.getElementById('input-name');
+    const inputEmail = document.getElementById('input-email');
+    const inputNeighborhood = document.getElementById('input-neighborhood');
+    const inputBio = document.getElementById('input-bio');
+
+    let isEditing = false;
+
+    if (isPublicProfile) {
+      saveChangesBtn.style.display = 'none';
+      cancelEditBtn.style.display = 'none';
+      contactEditMode.style.display = 'none';
+    }
+
+    function enableEditMode() {
+      isEditing = true;
+      identityView.style.display = 'none';
+      identityEdit.style.display = 'block';
+      contactViewMode.style.display = 'none';
+      contactEditMode.style.display = 'block';
+
+      editBtnText.textContent = 'Save';
+      editBtnIcon.setAttribute('data-lucide', 'save');
+      lucide.createIcons();
+    }
+
+    function disableEditMode() {
+      isEditing = false;
+      identityView.style.display = 'block';
+      identityEdit.style.display = 'none';
+      contactViewMode.style.display = 'block';
+      contactEditMode.style.display = 'none';
+
+      editBtnText.textContent = 'Edit';
+      editBtnIcon.setAttribute('data-lucide', 'pencil');
+      lucide.createIcons();
+    }
+
+    async function saveChanges() {
+      const response = await fetch('../backend/user-api.php?action=profile', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: inputName.value, email: inputEmail.value, neighborhood: inputNeighborhood.value })
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        alert(result.error || 'Unable to save profile.');
+        return;
+      }
+
+      // Update view DOM
+      nameDisplay.textContent = inputName.value;
+      sidebarName.textContent = inputName.value;
+      
+      locDisplay.innerHTML = `<i data-lucide="map-pin"></i> ${inputNeighborhood.value}`;
+      sidebarLoc.textContent = inputNeighborhood.value;
+
+      emailDisplay.textContent = inputEmail.value;
+      neighborhoodDisplay.textContent = inputNeighborhood.value;
+      bioDisplay.textContent = inputBio.value;
+
+      disableEditMode();
+
+      // Show success toast notification
+      toastMessage.style.display = 'flex';
+      setTimeout(() => {
+        toastMessage.style.display = 'none';
+      }, 4000);
+    }
+
+    editToggleBtn.addEventListener('click', () => {
+      if (!isEditing) {
+        enableEditMode();
+      } else {
+        saveChanges();
+      }
+    });
+
+    saveChangesBtn.addEventListener('click', saveChanges);
+
+    cancelEditBtn.addEventListener('click', () => {
+      // Revert values back
+      inputName.value = nameDisplay.textContent;
+      inputEmail.value = emailDisplay.textContent;
+      inputNeighborhood.value = neighborhoodDisplay.textContent;
+      inputBio.value = bioDisplay.textContent;
+
+      disableEditMode();
+    });
+  </script>
+</body>
+</html>
