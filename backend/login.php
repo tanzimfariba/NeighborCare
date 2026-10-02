@@ -1,6 +1,7 @@
 <?php
 
 session_start();
+require_once __DIR__ . "/user-auth.php";
 
 require_once "db.php";
 
@@ -52,8 +53,12 @@ if (password_verify($password, $user["password_hash"])) {
     $_SESSION["last_name"] = $user["last_name"];
     $_SESSION["email"] = $user["email"];
 
+    $userToken = nc_create_user_token((int)$user["user_id"]);
+    $tokenJson = json_encode($userToken, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);
+
     echo "
     <script>
+        sessionStorage.setItem('neighborcare_user_token', $tokenJson);
         alert('Login successful!');
         window.location.href='../pages/user-dashboard.html';
     </script>

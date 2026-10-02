@@ -18,6 +18,7 @@
     .history-report-resolution { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
     .history-report-filed { color: var(--clr-text-muted); font-size: .78rem; }
   </style>
+  <script src="../js/user-auth.js"></script>
 </head>
 <body>
   <div class="dashboard-layout">
@@ -60,6 +61,9 @@
         <a href="user-history.html" class="dash-nav__link active">
           <i data-feather="clock"></i> History
         </a>
+        <a href="user-reports.html" class="dash-nav__link">
+          <i data-feather="flag"></i> Reports
+        </a>
         <a href="user-notifications.html" class="dash-nav__link">
           <i data-feather="bell"></i> Notifications
           <span class="dash-nav__badge" id="nav-notif-count"></span>
@@ -78,9 +82,9 @@
           <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
           <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <a href="../backend/logout.php" class="dash-nav__link" style="color: #ef4444;">
+        <button type="button" class="dash-nav__logout" data-user-logout>
           <i data-feather="log-out"></i> Sign Out
-        </a>
+        </button>
       </div>
     </aside>
 
@@ -366,7 +370,8 @@
             const reportForm = canReport ? `<button type="button" class="btn-action btn-action--secondary" data-report-toggle="${offer.offer_id}" aria-expanded="false">Report user</button><form class="history-report-form" data-report-form="${offer.offer_id}" hidden><label for="report-reason-${offer.offer_id}">Reason for report</label><textarea id="report-reason-${offer.offer_id}" name="reason" rows="3" maxlength="2000" required placeholder="Describe what happened..."></textarea><p class="history-report-message" role="status" aria-live="polite" hidden></p><div class="history-report-actions"><button type="submit" class="btn-action btn-action--primary">Send report</button><button type="button" class="btn-action btn-action--secondary" data-report-cancel>Cancel</button></div></form>` : '';
             const offerActions = Number(offer.has_reported_volunteer) ? '<span class="history-report-filed">Reported</span>' : offer.status === 'pending' ? `<button type="button" class="btn-action btn-action--secondary" onclick="updateOffer(${offer.offer_id}, 'accepted')">Accept</button><button type="button" class="btn-action btn-action--secondary" onclick="updateOffer(${offer.offer_id}, 'rejected')">Decline</button>` : offer.status === 'completed' && item.status !== 'completed' ? `<button type="button" class="btn-action btn-action--primary" onclick="updateOffer(${offer.offer_id}, 'completed')">Confirm completion</button>` : offer.status === 'completed' ? 'Completion confirmed' : '';
             const requestResolution = Number(offer.has_reported_volunteer) && item.status !== 'completed' ? `<div class="history-report-resolution"><button type="button" class="btn-action btn-action--secondary" data-request-disposition="reopen" data-offer-id="${offer.offer_id}">Find another volunteer</button><button type="button" class="btn-action btn-action--secondary" data-request-disposition="cancel" data-offer-id="${offer.offer_id}">Cancel request</button></div>` : '';
-            return `<div class="history-card__footer-text"><a href="user-profile.html?user_id=${encodeURIComponent(offer.helper_id)}" class="history-volunteer-link">${escapeHtml(offer.helper_name)}</a>: ${escapeHtml(offer.status)} ${offerActions} ${reportForm}${requestResolution}</div>`;
+            const completeRequest = item.role === 'request' && item.status !== 'completed' && ['accepted','completed'].includes(offer.status) ? `<button type="button" class="btn-action btn-action--primary" data-complete-request="${item.request_id}">Mark request completed</button>` : '';
+            return `<div class="history-card__footer-text"><a href="user-profile.html?user_id=${encodeURIComponent(offer.helper_id)}" class="history-volunteer-link">${escapeHtml(offer.helper_name)}</a>: ${escapeHtml(offer.status)} ${offerActions} ${completeRequest} ${reportForm}${requestResolution}</div>`;
           }).join('');
           const volunteerAction = item.role === 'volunteered' && item.offer_status === 'accepted' ? `<button type="button" class="btn-action btn-action--primary" onclick="updateOffer(${item.offer_id}, 'completed')">Mark help completed</button>` : '';
           return `<div class="history-card" data-history-role="${item.role}"><div class="history-card__icon"><i data-feather="${item.role === 'request' ? 'heart' : 'hand-heart'}"></i></div><div class="history-card__content"><div class="history-card__title-row"><h3>${escapeHtml(item.title)}</h3></div><p class="history-card__desc">${escapeHtml(item.description)}</p><div class="history-card__meta"><span class="badge-status">${escapeHtml(item.status.replace('_', ' '))}</span><span class="dot-separator">•</span><span class="meta-item"><i data-feather="map-pin"></i> ${escapeHtml(item.location)}</span><span class="meta-category">${escapeHtml(item.category)}</span><span class="badge-role">${item.role === 'request' ? 'My Request' : `Volunteered (${escapeHtml(item.offer_status)})`}</span></div>${offerMarkup}${volunteerAction}</div></div>`;
@@ -386,6 +391,27 @@
         form.hidden = !form.hidden;
         toggle.setAttribute('aria-expanded', String(!form.hidden));
         if (!form.hidden) form.querySelector('textarea')?.focus();
+        return;
+      }
+
+      const completeButton = event.target.closest('[data-complete-request]');
+      if (completeButton) {
+        if (!window.confirm('Mark this help request as completed? The volunteer will receive the completion credit.')) return;
+        completeButton.disabled = true;
+        try {
+          const response = await fetch('../backend/user-api.php?action=complete_request', {
+            method: 'POST', credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ request_id: completeButton.dataset.completeRequest })
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Unable to complete this request.');
+          alert(result.message || 'Request completed.');
+          window.location.reload();
+        } catch (error) {
+          alert(error.message || 'Unable to complete this request.');
+          completeButton.disabled = false;
+        }
         return;
       }
 

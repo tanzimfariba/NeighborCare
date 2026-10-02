@@ -1,1 +1,191 @@
-<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Statistics — NeighborCare</title><link rel="stylesheet" href="../css/styles.css"><link rel="stylesheet" href="../css/admin.css"><script src="https://unpkg.com/lucide@latest"></script></head><body><div class="admin-layout"><aside class="admin-sidebar"><a class="admin-brand" href="admin-dashboard.html"><span class="admin-brand-icon"><i data-lucide="shield-check"></i></span><span>NeighborCare<small>Administration</small></span></a><div class="admin-profile"><div class="admin-avatar">AD</div><div><strong>Admin</strong><span>Platform Manager</span></div></div><nav class="admin-nav"><div class="admin-nav-label">Overview</div><a class="" href="admin-dashboard.html"><i data-lucide="layout-dashboard"></i>Dashboard</a><a class="" href="admin-users.html"><i data-lucide="users"></i>Users</a><a class="" href="admin-requests.html"><i data-lucide="clipboard-list"></i>Requests</a><a class="" href="admin-reports.html"><i data-lucide="flag"></i>Reports<span class="nav-badge">4</span></a><a class="" href="admin-announcements.html"><i data-lucide="megaphone"></i>Announcements</a><a class="active" href="admin-statistics.html"><i data-lucide="bar-chart-3"></i>Statistics</a><div class="admin-nav-label">System</div><a class="" href="admin-settings.html"><i data-lucide="settings"></i>Settings</a></nav><div class="admin-sidebar-bottom"><a href="../backend/logout.php" style="color:var(--clr-danger)"><i data-lucide="log-out"></i> Sign Out</a></div></aside><main class="admin-main"><header class="admin-topbar"><div><button class="icon-btn" id="admin-menu-toggle"><i data-lucide="menu"></i></button><h1 style="display:inline;margin-left:8px">Statistics</h1><p style="margin-left:48px">NeighborCare administration</p></div><div class="admin-actions"><button class="icon-btn" id="admin-theme-toggle" title="Toggle dark mode"><i data-lucide="sun-moon"></i></button><button class="icon-btn"><i data-lucide="bell"></i><span class="badge-dot"></span></button><div class="admin-avatar">AD</div></div></header><section class="admin-content"><div class="admin-page-head"><div><h2>Statistics</h2><p>Platform activity and community performance overview.</p></div><select class="filter-select" style="max-width:140px"><option>Last 30 days</option><option>Last 90 days</option><option>This year</option></select></div><div class="admin-stat-grid"><div class="admin-stat"><div class="admin-stat-icon"><i data-lucide="users"></i></div><div><div class="admin-stat-value">1,250</div><div class="admin-stat-label">Users</div><div class="admin-stat-change">+8.4%</div></div></div><div class="admin-stat"><div class="admin-stat-icon"><i data-lucide="hand-helping"></i></div><div><div class="admin-stat-value">1,842</div><div class="admin-stat-label">Requests created</div><div class="admin-stat-change">+14.2%</div></div></div><div class="admin-stat"><div class="admin-stat-icon"><i data-lucide="check-circle"></i></div><div><div class="admin-stat-value">1,206</div><div class="admin-stat-label">Requests completed</div><div class="admin-stat-change">65.5% completion</div></div></div><div class="admin-stat"><div class="admin-stat-icon"><i data-lucide="heart-handshake"></i></div><div><div class="admin-stat-value">738</div><div class="admin-stat-label">Help offers</div><div class="admin-stat-change">+10.1%</div></div></div></div><div class="admin-grid-2"><section class="admin-card"><div class="admin-card-head"><h3>Requests by month</h3></div><div class="admin-card-body"><div class="chart" style="height:300px"><div class="bar-wrap"><div class="bar" style="height:36%"></div><span class="bar-label">May</span></div><div class="bar-wrap"><div class="bar" style="height:48%"></div><span class="bar-label">Jun</span></div><div class="bar-wrap"><div class="bar" style="height:44%"></div><span class="bar-label">Jul</span></div><div class="bar-wrap"><div class="bar" style="height:63%"></div><span class="bar-label">Aug</span></div><div class="bar-wrap"><div class="bar" style="height:72%"></div><span class="bar-label">Sep</span></div><div class="bar-wrap"><div class="bar" style="height:88%"></div><span class="bar-label">Oct</span></div></div></div></section><section class="admin-card"><div class="admin-card-head"><h3>Requests by category</h3></div><div class="admin-card-body"><div class="donut-wrap"><div class="donut"></div><div class="legend"><div class="legend-row"><span class="legend-dot"></span>Grocery <strong>28%</strong></div><div class="legend-row"><span class="legend-dot"></span>Transport <strong>20%</strong></div><div class="legend-row"><span class="legend-dot"></span>Tech Help <strong>17%</strong></div><div class="legend-row"><span class="legend-dot"></span>Other <strong>35%</strong></div></div></div></div></section></div></section></main></div><script src="../js/admin.js"></script><script>lucide.createIcons();</script></body></html>
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Statistics — NeighborCare</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <a class="admin-brand" href="admin-dashboard.html"
+          ><span class="admin-brand-icon"
+            ><i data-lucide="shield-check"></i></span
+          ><span>NeighborCare<small>Administration</small></span></a
+        >
+        <div class="admin-profile">
+          <div class="admin-avatar">AD</div>
+          <div><strong>Admin</strong><span>Platform Manager</span></div>
+        </div>
+        <nav class="admin-nav">
+          <div class="admin-nav-label">Overview</div>
+          <a class="" href="admin-dashboard.html"
+            ><i data-lucide="layout-dashboard"></i>Dashboard</a
+          ><a class="" href="admin-users.html"
+            ><i data-lucide="users"></i>Users</a
+          ><a class="" href="admin-requests.html"
+            ><i data-lucide="clipboard-list"></i>Requests</a
+          ><a class="" href="admin-reports.html"
+            ><i data-lucide="flag"></i>Reports<span class="nav-badge"
+              >4</span
+            ></a
+          ><a class="" href="admin-announcements.html"
+            ><i data-lucide="megaphone"></i>Announcements</a
+          ><a class="active" href="admin-statistics.html"
+            ><i data-lucide="bar-chart-3"></i>Statistics</a
+          >
+          <div class="admin-nav-label">System</div>
+          <a class="" href="admin-settings.html"
+            ><i data-lucide="settings"></i>Settings</a
+          >
+        </nav>
+        <div class="admin-sidebar-bottom">
+          <a href="../backend/admin-logout.php" class="admin-sidebar-logout" style="color: var(--clr-danger)"
+            ><i data-lucide="log-out"></i> Sign Out</a
+          >
+        </div>
+      </aside>
+      <main class="admin-main">
+        <header class="admin-topbar">
+          <div>
+            <button class="icon-btn" id="admin-menu-toggle">
+              <i data-lucide="menu"></i>
+            </button>
+            <h1 style="display: inline; margin-left: 8px">Statistics</h1>
+            <p style="margin-left: 48px">NeighborCare administration</p>
+          </div>
+          <div class="admin-actions">
+            <button
+              class="icon-btn"
+              id="admin-theme-toggle"
+              title="Toggle dark mode"
+            >
+              <i data-lucide="sun-moon"></i></button
+            ><button class="icon-btn">
+              <i data-lucide="bell"></i><span class="badge-dot"></span>
+            </button>
+            <div class="admin-avatar">AD</div>
+          </div>
+        </header>
+        <section class="admin-content">
+          <div class="admin-page-head">
+            <div>
+              <h2>Statistics</h2>
+              <p>Platform activity and community performance overview.</p>
+            </div>
+            <select class="filter-select" style="max-width: 140px">
+              <option>Last 30 days</option>
+              <option>Last 90 days</option>
+              <option>This year</option>
+            </select>
+          </div>
+          <div class="admin-stat-grid">
+            <div class="admin-stat">
+              <div class="admin-stat-icon"><i data-lucide="users"></i></div>
+              <div>
+                <div class="admin-stat-value">1,250</div>
+                <div class="admin-stat-label">Users</div>
+                <div class="admin-stat-change">+8.4%</div>
+              </div>
+            </div>
+            <div class="admin-stat">
+              <div class="admin-stat-icon">
+                <i data-lucide="hand-helping"></i>
+              </div>
+              <div>
+                <div class="admin-stat-value">1,842</div>
+                <div class="admin-stat-label">Requests created</div>
+                <div class="admin-stat-change">+14.2%</div>
+              </div>
+            </div>
+            <div class="admin-stat">
+              <div class="admin-stat-icon">
+                <i data-lucide="check-circle"></i>
+              </div>
+              <div>
+                <div class="admin-stat-value">1,206</div>
+                <div class="admin-stat-label">Requests completed</div>
+                <div class="admin-stat-change">65.5% completion</div>
+              </div>
+            </div>
+            <div class="admin-stat">
+              <div class="admin-stat-icon">
+                <i data-lucide="heart-handshake"></i>
+              </div>
+              <div>
+                <div class="admin-stat-value">738</div>
+                <div class="admin-stat-label">Help offers</div>
+                <div class="admin-stat-change">+10.1%</div>
+              </div>
+            </div>
+          </div>
+          <div class="admin-grid-2">
+            <section class="admin-card">
+              <div class="admin-card-head"><h3>Requests by month</h3></div>
+              <div class="admin-card-body">
+                <div class="chart" style="height: 300px">
+                  <div class="bar-wrap">
+                    <div class="bar" style="height: 36%"></div>
+                    <span class="bar-label">May</span>
+                  </div>
+                  <div class="bar-wrap">
+                    <div class="bar" style="height: 48%"></div>
+                    <span class="bar-label">Jun</span>
+                  </div>
+                  <div class="bar-wrap">
+                    <div class="bar" style="height: 44%"></div>
+                    <span class="bar-label">Jul</span>
+                  </div>
+                  <div class="bar-wrap">
+                    <div class="bar" style="height: 63%"></div>
+                    <span class="bar-label">Aug</span>
+                  </div>
+                  <div class="bar-wrap">
+                    <div class="bar" style="height: 72%"></div>
+                    <span class="bar-label">Sep</span>
+                  </div>
+                  <div class="bar-wrap">
+                    <div class="bar" style="height: 88%"></div>
+                    <span class="bar-label">Oct</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="admin-card">
+              <div class="admin-card-head"><h3>Requests by category</h3></div>
+              <div class="admin-card-body">
+                <div class="donut-wrap">
+                  <div class="donut"></div>
+                  <div class="legend">
+                    <div class="legend-row">
+                      <span class="legend-dot"></span>Grocery
+                      <strong>28%</strong>
+                    </div>
+                    <div class="legend-row">
+                      <span class="legend-dot"></span>Transport
+                      <strong>20%</strong>
+                    </div>
+                    <div class="legend-row">
+                      <span class="legend-dot"></span>Tech Help
+                      <strong>17%</strong>
+                    </div>
+                    <div class="legend-row">
+                      <span class="legend-dot"></span>Other <strong>35%</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="../js/admin.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

@@ -1559,6 +1559,18 @@ input, textarea, select { font-family: var(--font-sans); }
   font-weight: 600;
 }
 .dash-nav__link svg { width: 18px; height: 18px; }
+.dash-nav__link[href="../backend/logout.php"] {
+  margin-top: 4px;
+  background: var(--clr-danger);
+  color: var(--clr-white) !important;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(192, 57, 43, 0.22);
+}
+.dash-nav__link[href="../backend/logout.php"]:hover,
+.dash-nav__link[href="../backend/logout.php"]:focus-visible {
+  background: #a93226;
+  color: var(--clr-white) !important;
+}
 .dash-nav__badge {
   margin-left: auto;
   background: #ef4444;
@@ -3522,4 +3534,4 @@ html[data-theme="dark"] .filter-select {
   }
 }
 
-
+\n\n/* User sidebar logout */\n.dash-nav__logout {\n  width: 100%;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 11px 14px;\n  margin-top: 8px;\n  border-radius: 8px;\n  background: var(--clr-danger);\n  color: #fff;\n  font-size: .9rem;\n  font-weight: 700;\n  text-align: left;\n  cursor: pointer;\n  transition: background .15s ease, transform .15s ease;\n}\n.dash-nav__logout:hover, .dash-nav__logout:focus-visible { background: #a93226; color:#fff; transform: translateY(-1px); }\n.dash-nav__logout svg { width:18px; height:18px; }\n.sidebar-bottom-actions { margin-top:auto; padding-top:16px; border-top:1px solid var(--clr-border); }\n.sidebar-bottom-actions .theme-toggle { margin-bottom:8px; }\n

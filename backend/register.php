@@ -2,6 +2,16 @@
 
 require_once "db.php";
 
+function registration_setting(mysqli $conn, string $key, string $default = "1"): string {
+    $table = $conn->query("SHOW TABLES LIKE 'platform_settings'");
+    if (!$table || $table->num_rows === 0) return $default;
+    $stmt = $conn->prepare("SELECT setting_value FROM platform_settings WHERE setting_key = ? LIMIT 1");
+    $stmt->bind_param("s", $key); $stmt->execute(); $row = $stmt->get_result()->fetch_assoc(); $stmt->close();
+    return $row["setting_value"] ?? $default;
+}
+
+if (registration_setting($conn, "registration_enabled") !== "1") die("New user registration is currently disabled by the administrator.");
+
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     die("Invalid request.");
 }
@@ -70,20 +80,23 @@ $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
 // Insert user
 $sql = "INSERT INTO users
-        (first_name, last_name, email, phone, address, password_hash, newsletter)
-        VALUES (?, ?, ?, ?, ?, ?, ?)";
+        (first_name, last_name, email, phone, address, password_hash, newsletter, status)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
 $stmt = $conn->prepare($sql);
 
+$status = 'active';
+
 $stmt->bind_param(
-    "ssssssi",
+    "ssssssis",
     $first_name,
     $last_name,
     $email,
     $phone,
     $address,
     $hashed_password,
-    $newsletter
+    $newsletter,
+    $status
 );
 
 if ($stmt->execute()) {

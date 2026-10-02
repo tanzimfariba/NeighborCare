@@ -180,6 +180,25 @@ CREATE TABLE `users` (
 INSERT INTO `users` (`user_id`, `first_name`, `last_name`, `email`, `password_hash`, `phone`, `address`, `newsletter`, `neighborhood`, `points`, `role`, `status`, `department`, `admin_level`, `two_factor_enabled`, `two_factor_secret`, `profile_photo`, `created_at`) VALUES
 (1, 'Jane', 'Doe', 'Jane@google.com', '$2y$10$g1895XZlILJVsjb5vSLCK.dNlPbS5jHfuWWoZgJf5au3X3crV8lZi', '01716987256', 'Dhanmondi, Dhaka', 1, 'Dhanmondi', 0, 'resident', 'active', NULL, NULL, 0, NULL, NULL, '2026-09-11 14:27:21');
 
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `platform_settings`
+--
+
+CREATE TABLE `platform_settings` (
+  `setting_key` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `setting_value` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `updated_by` int DEFAULT NULL,
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `platform_settings` (`setting_key`, `setting_value`, `updated_by`) VALUES
+('registration_enabled', '1', NULL),
+('moderation_required', '1', NULL),
+('admin_notifications_enabled', '1', NULL);
+
 --
 -- Indexes for dumped tables
 --
@@ -236,6 +255,13 @@ ALTER TABLE `reports`
   ADD KEY `fk_report_reporter` (`reporter_id`),
   ADD KEY `fk_reported_user` (`reported_user_id`),
   ADD KEY `fk_reported_request` (`reported_request_id`);
+
+--
+-- Indexes for table `platform_settings`
+--
+ALTER TABLE `platform_settings`
+  ADD PRIMARY KEY (`setting_key`),
+  ADD KEY `fk_platform_setting_admin` (`updated_by`);
 
 --
 -- Indexes for table `users`
@@ -299,6 +325,12 @@ ALTER TABLE `users`
 --
 -- Constraints for dumped tables
 --
+
+--
+-- Constraints for table `platform_settings`
+--
+ALTER TABLE `platform_settings`
+  ADD CONSTRAINT `fk_platform_setting_admin` FOREIGN KEY (`updated_by`) REFERENCES `users` (`user_id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 --
 -- Constraints for table `announcements`

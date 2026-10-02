@@ -1,5 +1,12 @@
 <?php
 
+session_name('ADMINSESSID');
+session_set_cookie_params([
+    'httponly' => true,
+    'samesite' => 'Lax',
+    'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+    'path' => '/'
+]);
 session_start();
 header("Content-Type: application/json; charset=utf-8");
 require_once "db.php";

@@ -1,17 +1,12 @@
 <?php
 
 session_start();
-require_once "db.php";
+require_once __DIR__ . "/db.php";
+require_once __DIR__ . "/user-auth.php";
 
 header("Content-Type: application/json; charset=utf-8");
 
-if (empty($_SESSION["user_id"])) {
-    http_response_code(401);
-    echo json_encode(["error" => "You must be logged in."]);
-    exit;
-}
-
-$user_id = (int) $_SESSION["user_id"];
+$user_id = nc_current_user_id($conn, true);
 $sql = "SELECT user_id, first_name, last_name, email, address
         FROM users
         WHERE user_id = ?

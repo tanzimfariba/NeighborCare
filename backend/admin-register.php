@@ -45,7 +45,8 @@ if (
     respond(400, "Use at least 12 characters with an uppercase letter, a number, and a symbol.");
 }
 
-$lock_result = $conn->query("SELECT GET_LOCK('neighborcare_admin_setup', 10) AS acquired");
+$lock_result = // Bootstrap registration is intentionally available only until the first admin exists.
+$conn->query("SELECT GET_LOCK('neighborcare_admin_setup', 10) AS acquired");
 if (!$lock_result || $lock_result->fetch_assoc()["acquired"] != 1) {
     respond(503, "Admin setup is busy. Please try again.");
 }

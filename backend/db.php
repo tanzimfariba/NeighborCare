@@ -2,8 +2,8 @@
 
 $host = "localhost";
 $username = "root";
-$password = "Aniq@h2003";
-$database = "neighborcare";
+$password = "";
+$database = "neighborcare_test";
 
 $conn = new mysqli($host, $username, $password, $database);
 

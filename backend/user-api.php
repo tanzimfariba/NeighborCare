@@ -2,28 +2,11 @@
 
 session_start();
 require_once __DIR__ . "/db.php";
+require_once __DIR__ . "/user-auth.php";
 
 header("Content-Type: application/json; charset=utf-8");
 
-if (empty($_SESSION["user_id"])) {
-    http_response_code(401);
-    echo json_encode(["error" => "You must be logged in."]);
-    exit;
-}
-
-$user_id = (int) $_SESSION["user_id"];
-$account_stmt = $conn->prepare("SELECT role, status FROM users WHERE user_id = ? LIMIT 1");
-$account_stmt->bind_param("i", $user_id);
-$account_stmt->execute();
-$account = $account_stmt->get_result()->fetch_assoc();
-$account_stmt->close();
-if (!$account || $account["role"] !== "resident" || $account["status"] !== "active") {
-    session_unset();
-    session_destroy();
-    http_response_code(403);
-    echo json_encode(["error" => "This account is not active."]);
-    exit;
-}
+$user_id = nc_current_user_id($conn, true);
 
 $action = $_GET["action"] ?? $_POST["action"] ?? "dashboard";
 
@@ -32,6 +15,24 @@ function api_error(string $message, int $status = 400): void
     http_response_code($status);
     echo json_encode(["error" => $message]);
     exit;
+}
+
+function notify_admins(mysqli $conn, string $title, string $message, string $type, ?int $relatedId = null, int $excludeUserId = 0): void {
+    $enabled = true;
+    $check = $conn->query("SHOW TABLES LIKE 'platform_settings'");
+    if ($check && $check->num_rows) {
+        $setting = $conn->query("SELECT setting_value FROM platform_settings WHERE setting_key='admin_notifications_enabled' LIMIT 1");
+        if ($setting && ($row = $setting->fetch_assoc())) $enabled = $row['setting_value'] === '1';
+    }
+    if (!$enabled) return;
+    $stmt = $conn->prepare("SELECT user_id FROM users WHERE role='admin' AND status='active'");
+    $stmt->execute(); $admins = $stmt->get_result()->fetch_all(MYSQLI_ASSOC); $stmt->close();
+    foreach ($admins as $admin) {
+        $adminId = (int)$admin['user_id'];
+        if ($adminId === $excludeUserId) continue;
+        $n = $conn->prepare("INSERT INTO notifications (user_id,title,message,type,related_id) VALUES (?,?,?,?,?)");
+        $n->bind_param("isssi", $adminId, $title, $message, $type, $relatedId); $n->execute(); $n->close();
+    }
 }
 
 function request_payload(): array
@@ -162,6 +163,7 @@ if ($action === "create_request" && $_SERVER["REQUEST_METHOD"] === "POST") {
     $stmt->bind_param("ssii", $notification_title, $message, $request_id, $user_id);
     $stmt->execute();
     $stmt->close();
+    notify_admins($conn, "New help request", "A new help request was posted: " . $title, "new_request", $request_id, $user_id);
     echo json_encode(["success" => true, "request_id" => $request_id]);
     exit;
 }
@@ -212,6 +214,75 @@ if ($action === "volunteer" && $_SERVER["REQUEST_METHOD"] === "POST") {
     $stmt->close();
     echo json_encode(["success" => true]);
     exit;
+}
+
+if ($action === "complete_request" && $_SERVER["REQUEST_METHOD"] === "POST") {
+    $payload = request_payload();
+    $request_id = (int)($payload["request_id"] ?? 0);
+    if ($request_id < 1) api_error("Invalid request.");
+
+    $conn->begin_transaction();
+    try {
+        $stmt = $conn->prepare("SELECT request_id, title, status FROM help_requests WHERE request_id = ? AND user_id = ? FOR UPDATE");
+        $stmt->bind_param("ii", $request_id, $user_id);
+        $stmt->execute();
+        $request = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        if (!$request) { $conn->rollback(); api_error("You can only complete your own request.", 403); }
+        if ($request['status'] === 'completed') { $conn->rollback(); api_error("This request is already completed.", 409); }
+        if ($request['status'] === 'closed') { $conn->rollback(); api_error("This request is closed.", 409); }
+
+        $stmt = $conn->prepare("SELECT offer_id, helper_id, status FROM offers WHERE request_id = ? AND status IN ('accepted','completed') ORDER BY offer_id ASC LIMIT 1 FOR UPDATE");
+        $stmt->bind_param("i", $request_id);
+        $stmt->execute();
+        $offer = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        if (!$offer) { $conn->rollback(); api_error("Accept a volunteer before marking this request completed.", 409); }
+
+        $helper_id = (int)$offer['helper_id'];
+        $offer_was_completed = $offer['status'] === 'completed';
+
+        $stmt = $conn->prepare("UPDATE help_requests SET status = 'completed' WHERE request_id = ? AND user_id = ? AND status <> 'completed'");
+        $stmt->bind_param("ii", $request_id, $user_id);
+        $stmt->execute();
+        if ($stmt->affected_rows !== 1) { $stmt->close(); $conn->rollback(); api_error("This request could not be completed.", 409); }
+        $stmt->close();
+
+        $stmt = $conn->prepare("UPDATE offers SET status = 'completed' WHERE request_id = ? AND status = 'accepted'");
+        $stmt->bind_param("i", $request_id);
+        $stmt->execute();
+        $stmt->close();
+
+        if (!$offer_was_completed) {
+            $stmt = $conn->prepare("UPDATE users SET points = points + 10 WHERE user_id = ?");
+            $stmt->bind_param("i", $helper_id);
+            $stmt->execute();
+            $stmt->close();
+        }
+
+        $stmt = $conn->prepare("UPDATE offers SET status = 'rejected' WHERE request_id = ? AND status = 'pending'");
+        $stmt->bind_param("i", $request_id);
+        $stmt->execute();
+        $stmt->close();
+
+        if (!$offer_was_completed) {
+            $title = "Help completed";
+            $message = "Your help for '" . $request['title'] . "' was confirmed by the requester. You earned 10 kindness points.";
+            $stmt = $conn->prepare("INSERT INTO notifications (user_id,title,message,type,related_id) VALUES (?,?,?,?,?)");
+            $type = 'completion';
+            $stmt->bind_param("isssi", $helper_id, $title, $message, $type, $request_id);
+            $stmt->execute();
+            $stmt->close();
+        }
+
+        notify_admins($conn, "Request completed", "Request #" . $request_id . " was marked completed by the requester.", "request_update", $request_id, $user_id);
+        $conn->commit();
+        echo json_encode(["success" => true, "status" => "completed", "message" => "Your request has been marked completed."]);
+        exit;
+    } catch (Throwable $e) {
+        $conn->rollback();
+        api_error("Could not complete the request.", 500);
+    }
 }
 
 if ($action === "report_request_action" && $_SERVER["REQUEST_METHOD"] === "POST") {
@@ -316,8 +387,11 @@ if ($action === "report_volunteer" && $_SERVER["REQUEST_METHOD"] === "POST") {
                             VALUES (?, ?, ?, ?, 'pending')");
     $stmt->bind_param("iiis", $user_id, $reported_user_id, $request_id, $reason);
     if (!$stmt->execute()) api_error("Could not submit the report.", 500);
+    $report_id = (int)$stmt->insert_id;
     $stmt->close();
     http_response_code(201);
+    notify_admins($conn, "New report needs review", "A resident submitted a report for request #" . $request_id . ".", "report", $report_id, $user_id);
+
     echo json_encode(["success" => true, "message" => "Your report was sent to the admin."]);
     exit;
 }
@@ -443,6 +517,39 @@ if ($action === "history") {
     }
     unset($activity);
     echo json_encode(["requests" => $my_requests, "volunteered" => $volunteered, "offers" => $offers]);
+    exit;
+}
+
+if ($action === "reports") {
+    $stmt = $conn->prepare("SELECT r.report_id, r.reason, r.status, r.created_at, r.reported_user_id, r.reported_request_id,
+                                   CONCAT(u.first_name, ' ', u.last_name) AS reported_user,
+                                   hr.title AS reported_request
+                            FROM reports r
+                            LEFT JOIN users u ON u.user_id = r.reported_user_id
+                            LEFT JOIN help_requests hr ON hr.request_id = r.reported_request_id
+                            WHERE r.reporter_id = ?
+                            ORDER BY r.created_at DESC");
+    $stmt->bind_param("i", $user_id);
+    $stmt->execute();
+    $reports = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+    $stmt->close();
+    echo json_encode(["reports" => $reports]);
+    exit;
+}
+
+if ($action === "report_targets") {
+    $stmt = $conn->prepare("SELECT o.offer_id, o.request_id, o.status AS offer_status, hr.title AS request_title,
+                                   hr.status AS request_status, CONCAT(u.first_name, ' ', u.last_name) AS volunteer_name
+                            FROM offers o
+                            JOIN help_requests hr ON hr.request_id = o.request_id
+                            JOIN users u ON u.user_id = o.helper_id
+                            WHERE hr.user_id = ? AND o.status IN ('accepted','completed')
+                            ORDER BY o.created_at DESC");
+    $stmt->bind_param("i", $user_id);
+    $stmt->execute();
+    $targets = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+    $stmt->close();
+    echo json_encode(["targets" => $targets]);
     exit;
 }
 

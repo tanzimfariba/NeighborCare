@@ -1,1 +1,215 @@
-<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>User Management — NeighborCare</title><link rel="stylesheet" href="../css/styles.css"><link rel="stylesheet" href="../css/admin.css"><script src="https://unpkg.com/lucide@latest"></script></head><body><div class="admin-layout"><aside class="admin-sidebar"><a class="admin-brand" href="admin-dashboard.html"><span class="admin-brand-icon"><i data-lucide="shield-check"></i></span><span>NeighborCare<small>Administration</small></span></a><div class="admin-profile"><div class="admin-avatar">AD</div><div><strong>Admin</strong><span>Platform Manager</span></div></div><nav class="admin-nav"><div class="admin-nav-label">Overview</div><a class="" href="admin-dashboard.html"><i data-lucide="layout-dashboard"></i>Dashboard</a><a class="active" href="admin-users.html"><i data-lucide="users"></i>Users</a><a class="" href="admin-requests.html"><i data-lucide="clipboard-list"></i>Requests</a><a class="" href="admin-reports.html"><i data-lucide="flag"></i>Reports<span class="nav-badge">4</span></a><a class="" href="admin-announcements.html"><i data-lucide="megaphone"></i>Announcements</a><a class="" href="admin-statistics.html"><i data-lucide="bar-chart-3"></i>Statistics</a><div class="admin-nav-label">System</div><a class="" href="admin-settings.html"><i data-lucide="settings"></i>Settings</a></nav><div class="admin-sidebar-bottom"><a href="../backend/logout.php" style="color:var(--clr-danger)"><i data-lucide="log-out"></i> Sign Out</a></div></aside><main class="admin-main"><header class="admin-topbar"><div><button class="icon-btn" id="admin-menu-toggle"><i data-lucide="menu"></i></button><h1 style="display:inline;margin-left:8px">User Management</h1><p style="margin-left:48px">NeighborCare administration</p></div><div class="admin-actions"><button class="icon-btn" id="admin-theme-toggle" title="Toggle dark mode"><i data-lucide="sun-moon"></i></button><button class="icon-btn"><i data-lucide="bell"></i><span class="badge-dot"></span></button><div class="admin-avatar">AD</div></div></header><section class="admin-content"><div class="admin-page-head"><div><h2>Users</h2><p>Manage resident and administrator accounts.</p></div><button class="admin-btn admin-btn-primary"><i data-lucide="user-plus"></i>Add user</button></div><div class="admin-card"><div class="admin-card-body"><div class="filter-bar"><div class="filter-search"><i data-lucide="search"></i><input class="filter-input" data-filter-table="#users-table" placeholder="Search name, email or neighborhood"></div><select class="filter-select" style="max-width:150px" data-select-filter="#users-table"><option value="">All roles</option><option>resident</option><option>admin</option></select><select class="filter-select" style="max-width:150px" data-select-filter="#users-table"><option value="">All status</option><option>active</option><option>pending</option><option>banned</option></select></div></div><div class="admin-table-wrap"><table class="admin-table" id="users-table"><thead><tr><th>User</th><th>Neighborhood</th><th>Role</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead><tbody><tr><td><div class="admin-person"><span class="mini-avatar">JD</span><div><strong>Jane Doe</strong><small>jane@google.com</small></div></div></td><td>Dhanmondi</td><td>resident</td><td><span class="status status-active">Active</span></td><td>Sep 11, 2026</td><td><div class="action-group"><button class="table-action"><i data-lucide="eye"></i></button><button class="table-action"><i data-lucide="pencil"></i></button><button class="table-action danger"><i data-lucide="user-x"></i></button></div></td></tr><tr><td><div class="admin-person"><span class="mini-avatar">ML</span><div><strong>Michael Lee</strong><small>michael@example.com</small></div></div></td><td>Banani</td><td>resident</td><td><span class="status status-active">Active</span></td><td>Sep 08, 2026</td><td><div class="action-group"><button class="table-action"><i data-lucide="eye"></i></button><button class="table-action"><i data-lucide="pencil"></i></button><button class="table-action danger"><i data-lucide="user-x"></i></button></div></td></tr><tr><td><div class="admin-person"><span class="mini-avatar">AK</span><div><strong>Admin Kumar</strong><small>admin@neighborcare.com</small></div></div></td><td>Gulshan</td><td>admin</td><td><span class="status status-active">Active</span></td><td>Aug 28, 2026</td><td><div class="action-group"><button class="table-action"><i data-lucide="eye"></i></button><button class="table-action"><i data-lucide="pencil"></i></button></div></td></tr></tbody></table></div></div></section></main></div><script src="../js/admin.js"></script><script>lucide.createIcons();</script></body></html>
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>User Management — NeighborCare</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <a class="admin-brand" href="admin-dashboard.html"
+          ><span class="admin-brand-icon"
+            ><i data-lucide="shield-check"></i></span
+          ><span>NeighborCare<small>Administration</small></span></a
+        >
+        <div class="admin-profile">
+          <div class="admin-avatar">AD</div>
+          <div><strong>Admin</strong><span>Platform Manager</span></div>
+        </div>
+        <nav class="admin-nav">
+          <div class="admin-nav-label">Overview</div>
+          <a class="" href="admin-dashboard.html"
+            ><i data-lucide="layout-dashboard"></i>Dashboard</a
+          ><a class="active" href="admin-users.html"
+            ><i data-lucide="users"></i>Users</a
+          ><a class="" href="admin-requests.html"
+            ><i data-lucide="clipboard-list"></i>Requests</a
+          ><a class="" href="admin-reports.html"
+            ><i data-lucide="flag"></i>Reports<span class="nav-badge"
+              >4</span
+            ></a
+          ><a class="" href="admin-announcements.html"
+            ><i data-lucide="megaphone"></i>Announcements</a
+          ><a class="" href="admin-statistics.html"
+            ><i data-lucide="bar-chart-3"></i>Statistics</a
+          >
+          <div class="admin-nav-label">System</div>
+          <a class="" href="admin-settings.html"
+            ><i data-lucide="settings"></i>Settings</a
+          >
+        </nav>
+        <div class="admin-sidebar-bottom">
+          <a href="../backend/admin-logout.php" class="admin-sidebar-logout" style="color: var(--clr-danger)"
+            ><i data-lucide="log-out"></i> Sign Out</a
+          >
+        </div>
+      </aside>
+      <main class="admin-main">
+        <header class="admin-topbar">
+          <div>
+            <button class="icon-btn" id="admin-menu-toggle">
+              <i data-lucide="menu"></i>
+            </button>
+            <h1 style="display: inline; margin-left: 8px">User Management</h1>
+            <p style="margin-left: 48px">NeighborCare administration</p>
+          </div>
+          <div class="admin-actions">
+            <button
+              class="icon-btn"
+              id="admin-theme-toggle"
+              title="Toggle dark mode"
+            >
+              <i data-lucide="sun-moon"></i></button
+            ><button class="icon-btn">
+              <i data-lucide="bell"></i><span class="badge-dot"></span>
+            </button>
+            <div class="admin-avatar">AD</div>
+          </div>
+        </header>
+        <section class="admin-content">
+          <div class="admin-page-head">
+            <div>
+              <h2>Users</h2>
+              <p>Manage resident and administrator accounts.</p>
+            </div>
+            <button class="admin-btn admin-btn-primary">
+              <i data-lucide="user-plus"></i>Add user
+            </button>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-body">
+              <div class="filter-bar">
+                <div class="filter-search">
+                  <i data-lucide="search"></i
+                  ><input
+                    class="filter-input"
+                    data-filter-table="#users-table"
+                    placeholder="Search name, email or neighborhood"
+                  />
+                </div>
+                <select
+                  class="filter-select"
+                  style="max-width: 150px"
+                  data-select-filter="#users-table"
+                >
+                  <option value="">All roles</option>
+                  <option>resident</option>
+                  <option>admin</option></select
+                ><select
+                  class="filter-select"
+                  style="max-width: 150px"
+                  data-select-filter="#users-table"
+                >
+                  <option value="">All status</option>
+                  <option>active</option>
+                  <option>pending</option>
+                  <option>banned</option>
+                </select>
+              </div>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table" id="users-table">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Neighborhood</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Joined</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="admin-person">
+                        <span class="mini-avatar">JD</span>
+                        <div>
+                          <strong>Jane Doe</strong
+                          ><small>jane@google.com</small>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Dhanmondi</td>
+                    <td>resident</td>
+                    <td><span class="status status-active">Active</span></td>
+                    <td>Sep 11, 2026</td>
+                    <td>
+                      <div class="action-group">
+                        <button class="table-action">
+                          <i data-lucide="eye"></i></button
+                        ><button class="table-action">
+                          <i data-lucide="pencil"></i></button
+                        ><button class="table-action danger">
+                          <i data-lucide="user-x"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="admin-person">
+                        <span class="mini-avatar">ML</span>
+                        <div>
+                          <strong>Michael Lee</strong
+                          ><small>michael@example.com</small>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Banani</td>
+                    <td>resident</td>
+                    <td><span class="status status-active">Active</span></td>
+                    <td>Sep 08, 2026</td>
+                    <td>
+                      <div class="action-group">
+                        <button class="table-action">
+                          <i data-lucide="eye"></i></button
+                        ><button class="table-action">
+                          <i data-lucide="pencil"></i></button
+                        ><button class="table-action danger">
+                          <i data-lucide="user-x"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="admin-person">
+                        <span class="mini-avatar">AK</span>
+                        <div>
+                          <strong>Admin Kumar</strong
+                          ><small>admin@neighborcare.com</small>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Gulshan</td>
+                    <td>admin</td>
+                    <td><span class="status status-active">Active</span></td>
+                    <td>Aug 28, 2026</td>
+                    <td>
+                      <div class="action-group">
+                        <button class="table-action">
+                          <i data-lucide="eye"></i></button
+                        ><button class="table-action">
+                          <i data-lucide="pencil"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="../js/admin.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
