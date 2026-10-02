@@ -27,7 +27,7 @@
         const path = window.location.pathname;
         if (/\/pages\/user-/i.test(path) && !/user-login\.html$/i.test(path)) {
           sessionStorage.removeItem(TOKEN_KEY);
-          window.location.href = 'user-login.html';
+          window.location.href = new URL('user-login.html', window.location.href).href;
         }
       }
       return response;
@@ -40,6 +40,6 @@
     if (!control) return;
     event.preventDefault();
     sessionStorage.removeItem(TOKEN_KEY);
-    window.location.replace('user-login.html');
+    window.location.replace(new URL('user-login.html', window.location.href).href);
   });
 })();

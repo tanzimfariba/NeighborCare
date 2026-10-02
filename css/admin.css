@@ -75,3 +75,111 @@
 .admin-sidebar-bottom a[href="../backend/admin-logout.php"]{margin-top:4px;background:var(--clr-danger);color:var(--clr-white)!important;font-weight:700;box-shadow:0 2px 6px rgba(192,57,43,.22)}.admin-sidebar-bottom a[href="../backend/admin-logout.php"]:hover,.admin-sidebar-bottom a[href="../backend/admin-logout.php"]:focus-visible{background:#a93226;color:var(--clr-white)!important}
 .admin-notifications-head{align-items:center}.admin-notification-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--clr-border);border:1px solid var(--clr-border);border-radius:10px;overflow:hidden;margin-bottom:22px}.admin-notification-summary div{background:var(--clr-surface);padding:17px 20px}.admin-notification-summary strong{display:block;color:var(--clr-text-primary);font-size:1.2rem}.admin-notification-summary span{display:block;color:var(--clr-text-muted);font-size:.72rem;margin-top:4px}.admin-notification-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}.admin-notification-filters{display:flex;gap:4px}.admin-notification-filters button{border:0;background:transparent;color:var(--clr-text-muted);padding:7px 11px;border-radius:6px;font-size:.76rem;font-weight:600;cursor:pointer}.admin-notification-filters button:hover,.admin-notification-filters button.is-active{background:var(--clr-primary-light);color:var(--clr-primary)}.admin-notification-select{color:var(--clr-text-muted);font-size:.73rem;display:flex;align-items:center;gap:7px}.admin-notification-select select{border:1px solid var(--clr-border);border-radius:6px;background:var(--clr-surface);color:var(--clr-text-primary);padding:7px 9px;font-size:.73rem}.admin-notification-list{display:flex;flex-direction:column;gap:9px}.admin-notification-item{display:flex;align-items:flex-start;gap:14px;background:var(--clr-surface);border:1px solid var(--clr-border);border-radius:9px;padding:17px 19px;position:relative}.admin-notification-item.is-unread{border-left:3px solid var(--clr-primary);padding-left:17px}.admin-notification-icon{width:36px;height:36px;border-radius:8px;background:var(--clr-surface-2);color:var(--clr-text-muted);display:grid;place-items:center;flex:0 0 auto}.admin-notification-icon svg{width:17px}.admin-notification-icon.is-alert{background:rgba(192,57,43,.09);color:var(--clr-danger)}.admin-notification-icon.is-success{background:rgba(45,134,83,.1);color:var(--clr-success)}.admin-notification-icon.is-warning{background:rgba(212,160,23,.12);color:#a57608}.admin-notification-copy{min-width:0;flex:1}.admin-notification-item-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}.admin-notification-item h3{color:var(--clr-text-primary);font-size:.86rem;font-weight:700}.admin-notification-item time{color:var(--clr-text-muted);font-size:.68rem;white-space:nowrap}.admin-notification-item p{color:var(--clr-text-secondary);font-size:.76rem;line-height:1.55;margin:6px 0 8px}.admin-notification-action{border:0;background:transparent;color:var(--clr-primary);font-size:.7rem;font-weight:650;padding:0;cursor:pointer}.admin-notification-unread{width:7px;height:7px;border-radius:50%;background:var(--clr-primary);position:absolute;right:18px;top:21px}.admin-notification-item[hidden]{display:none}@media(max-width:650px){.admin-notification-summary{grid-template-columns:1fr}.admin-notification-toolbar{align-items:flex-start;flex-direction:column}.admin-notification-filters{flex-wrap:wrap}.admin-notification-item-head{align-items:flex-start;flex-direction:column;gap:3px}.admin-notification-unread{right:14px}}
 \n.admin-sidebar-bottom a.admin-sidebar-logout { margin-top:4px; background:var(--clr-danger); color:#fff!important; font-weight:700; box-shadow:0 2px 6px rgba(192,57,43,.22); }\n.admin-sidebar-bottom a.admin-sidebar-logout:hover,.admin-sidebar-bottom a.admin-sidebar-logout:focus-visible { background:#a93226; color:#fff!important; }\n
+/* Unified NeighborCare admin branding and logout */
+.admin-brand { display:flex; align-items:center; gap:10px; padding:4px 10px 24px; color:var(--clr-primary); text-decoration:none; font-weight:800; font-size:1.05rem; }
+.admin-brand-logo { width:42px; height:42px; object-fit:contain; display:block; flex:0 0 auto; }
+.admin-brand-text { display:flex; flex-direction:column; line-height:1.15; }
+.admin-brand-text small { display:block; color:var(--clr-text-muted); font-size:.68rem; font-weight:500; margin-top:3px; }
+.admin-sidebar-bottom a.admin-sidebar-logout { margin-top:5px; background:#C0392B !important; color:#fff !important; font-weight:700; border:1px solid #C0392B; }
+.admin-sidebar-bottom a.admin-sidebar-logout:hover,.admin-sidebar-bottom a.admin-sidebar-logout:focus-visible { background:#A93226 !important; color:#fff !important; }
+.admin-sidebar-bottom a.admin-sidebar-logout svg { color:#fff; }
+.admin-auth-brand .admin-brand-text { color:#E8C96A; }
+.admin-auth-brand .admin-brand-text small { color:rgba(255,255,255,.68); }
+.admin-auth-brand .admin-brand-logo { width:46px; height:46px; }
+
+
+/* FINAL ADMIN SIDEBAR LOGOUT FIX */
+.admin-sidebar { min-height:100vh; }
+.admin-sidebar-bottom { margin-top:auto; width:100%; box-sizing:border-box; }
+.admin-sidebar-bottom a.admin-sidebar-logout { display:flex !important; align-items:center; justify-content:flex-start; gap:11px; width:100%; min-height:42px; box-sizing:border-box; margin:5px 0 0 !important; padding:10px 12px; border:1px solid #C0392B !important; border-radius:7px; background:#C0392B !important; color:#fff !important; text-decoration:none; font-weight:700; visibility:visible !important; opacity:1 !important; }
+.admin-sidebar-bottom a.admin-sidebar-logout:hover,.admin-sidebar-bottom a.admin-sidebar-logout:focus-visible { background:#A93226 !important; border-color:#A93226 !important; color:#fff !important; }
+.admin-sidebar-bottom a.admin-sidebar-logout svg { width:17px; height:17px; color:#fff !important; stroke:currentColor; }
+\n\n/* ===== DEFINITIVE ADMIN SIDEBAR LOGOUT FIX ===== */\n.admin-sidebar {\n  overflow: hidden;\n  box-sizing: border-box;\n}\n.admin-sidebar .admin-nav {\n  min-height: 0 !important;\n  overflow-y: auto;\n  overflow-x: hidden;\n  padding-bottom: 82px;\n  scrollbar-width: thin;\n}\n.admin-sidebar .admin-sidebar-bottom {\n  position: absolute !important;\n  left: 16px !important;\n  right: 16px !important;\n  bottom: 18px !important;\n  width: auto !important;\n  margin: 0 !important;\n  padding: 10px 0 0 !important;\n  background: var(--clr-surface) !important;\n  border-top: 1px solid var(--clr-border) !important;\n  z-index: 20 !important;\n}\n.admin-sidebar .admin-sidebar-bottom a.admin-sidebar-logout {\n  display: flex !important;\n  align-items: center !important;\n  justify-content: flex-start !important;\n  gap: 10px !important;\n  width: 100% !important;\n  min-height: 44px !important;\n  box-sizing: border-box !important;\n  margin: 0 !important;\n  padding: 10px 14px !important;\n  border: 1px solid #C0392B !important;\n  border-radius: 8px !important;\n  background: #C0392B !important;\n  color: #fff !important;\n  font-weight: 700 !important;\n  text-decoration: none !important;\n}\n.admin-sidebar .admin-sidebar-bottom a.admin-sidebar-logout:hover,\n.admin-sidebar .admin-sidebar-bottom a.admin-sidebar-logout:focus-visible {\n  background: #A93226 !important;\n  border-color: #A93226 !important;\n}\n@media (max-width: 700px) {\n  .admin-sidebar .admin-sidebar-bottom { position: static !important; width: 100% !important; margin-top: 12px !important; }\n  .admin-sidebar .admin-nav { overflow: visible; padding-bottom: 0; }\n  .admin-sidebar { overflow: visible; }\n}\n
+
+/* =========================================================
+   FINAL NEIGHBORCARE ADMIN SIDEBAR
+   Clean red logout text/icon - no filled button.
+   ========================================================= */
+.admin-sidebar {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100vh !important;
+  box-sizing: border-box !important;
+}
+
+.admin-sidebar .admin-nav {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: thin;
+}
+
+.admin-sidebar .admin-sidebar-bottom {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 12px 0 0 !important;
+  border-top: 1px solid var(--clr-border) !important;
+  background: transparent !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+.admin-sidebar .admin-sidebar-bottom a.admin-sidebar-logout {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 11px !important;
+  width: 100% !important;
+  min-height: 42px !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  color: #c0392b !important;
+  font: inherit !important;
+  font-size: .86rem !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+}
+
+.admin-sidebar .admin-sidebar-bottom a.admin-sidebar-logout span {
+  color: #c0392b !important;
+}
+
+.admin-sidebar .admin-sidebar-bottom a.admin-sidebar-logout svg {
+  width: 19px !important;
+  height: 19px !important;
+  flex: 0 0 19px !important;
+  color: #c0392b !important;
+  stroke: #c0392b !important;
+}
+
+.admin-sidebar .admin-sidebar-bottom a.admin-sidebar-logout:hover,
+.admin-sidebar .admin-sidebar-bottom a.admin-sidebar-logout:focus-visible {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #a93226 !important;
+  transform: translateX(2px) !important;
+}
+
+.admin-sidebar .admin-sidebar-bottom a.admin-sidebar-logout:hover span,
+.admin-sidebar .admin-sidebar-bottom a.admin-sidebar-logout:focus-visible span,
+.admin-sidebar .admin-sidebar-bottom a.admin-sidebar-logout:hover svg,
+.admin-sidebar .admin-sidebar-bottom a.admin-sidebar-logout:focus-visible svg {
+  color: #a93226 !important;
+  stroke: #a93226 !important;
+}
+
+.admin-sidebar .admin-sidebar-bottom a.admin-sidebar-logout:focus-visible {
+  outline: 2px solid rgba(192,57,43,.25) !important;
+  outline-offset: 2px !important;
+}

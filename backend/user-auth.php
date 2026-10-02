@@ -5,7 +5,7 @@
  */
 
 const NC_USER_AUTH_SECRET = 'neighborcare-local-tab-auth-2026-change-this-secret';
-const NC_USER_TOKEN_TTL = 43200; // 12 hours
+const NC_USER_TOKEN_TTL = 86400; // 24 hours
 
 function nc_b64url_encode(string $value): string {
     return rtrim(strtr(base64_encode($value), '+/', '-_'), '=');
@@ -69,11 +69,6 @@ function nc_get_user_token(): ?string {
 
 function nc_current_user_id(mysqli $conn, bool $json = true): ?int {
     $tokenUserId = nc_user_id_from_token(nc_get_user_token());
-
-    // Temporary backwards compatibility for older pages/session-based requests.
-    if ($tokenUserId === null && !empty($_SESSION['user_id'])) {
-        $tokenUserId = (int)$_SESSION['user_id'];
-    }
 
     if (!$tokenUserId) {
         if ($json) {
